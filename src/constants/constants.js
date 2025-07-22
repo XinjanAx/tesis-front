@@ -7,6 +7,7 @@ export const ESTADOS_USUARIO = {
 export const ROLES = {
     PROPONENTE: 'proponente',
     ADMINISTRADOR: 'administrador',
+    DIRECTOR: 'director',
     SECRETARIA: 'secretaria',
 };
 
@@ -17,8 +18,8 @@ export const ESTADOS_PASO = {
 };
 
 export const MAP_PASOS_RUTAS = {
-    "generacion_documentacion": "/procesos-disenio/documentos",
-    "revision_secretaria": "/procesos/disenio/rev-sec",
+    "generacion_documentacion": "/proceso/documentos",
+    "revision_secretaria": "/proceso/revision-documentacion",
     "revision_direccion_p": "/procesos/disenio/idoneidad",
     "revision_consejo_p": "/procesos/disenio/aprobacion-plan",
     "revision_consejo_f": "/procesos/disenio/desarrollo",

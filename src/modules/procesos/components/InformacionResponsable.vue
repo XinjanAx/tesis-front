@@ -35,11 +35,8 @@
 <script>
 export default {
     props: {
-        nombre: String,
-        apellido: String,
         correo: String,
         telefono: String,
-        responsable: String
     }
 }
 </script>

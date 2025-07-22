@@ -13,7 +13,7 @@
               Sistema de Gestión de Procesos de Diseño de una Maestría
             </h1>
             <p class="text-xl text-blue-100 mb-8">
-              Bienvenido/a al Sistema ______
+              Bienvenido/a al Sistema SIGEPROCP
               <br>
               Realiza tu proceso de forma rápida y
               sencilla.
@@ -43,7 +43,7 @@ export default {
 
 <style>
 /* Estilos personalizados adicionales */
-.glass-effect {
+.glass-effect {                   
   backdrop-filter: blur(5px);
   background-color: rgba(255, 255, 255, 0.1);
 }

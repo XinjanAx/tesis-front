@@ -16,7 +16,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(log, index) in logsProcesoTitulacion" :key="index" :class="{
+                <tr v-for="(log, index) in logsProceso" :key="index" :class="{
                     'bg-green-100 dark:bg-green-800 text-green-900 dark:text-green-100': log.pasoEstadoDescripcion === 'Completado',
                     'bg-red-100 dark:bg-red-800 text-red-900 dark:text-red-100': log.pasoEstadoDescripcion === 'Rechazado',
                     'bg-blue-100 dark:bg-blue-800 text-blue-900 dark:text-blue-100': log.pasoEstadoDescripcion === 'En curso' || log.pasoEstadoDescripcion === 'Corrigiendo',
@@ -95,7 +95,7 @@
 import { formatFecha } from '@/utils/dateUtils.js';
 export default {
     props: {
-        logsProcesoTitulacion: {
+        logsProceso: {
             type: Array,
             required: true
         }

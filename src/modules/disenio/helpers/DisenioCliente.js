@@ -15,7 +15,7 @@ export async function inscripcionDisenio(procesoDisenio) {
 
 export async function obtenerProcesoDisenio(procesoId) {
   try {
-    const response = await apiClient.get(`/disenio/procesoID/${procesoId}`);
+    const response = await apiClient.get(`/disenio/procesoID/${procesoId}`);    
     return response.data; // Retorna todo el objeto ProcesoDisenio
   } catch (error) {
     console.error('Error al obtener el proceso de diseño:', error);

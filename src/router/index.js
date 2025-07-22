@@ -19,10 +19,18 @@ const routes = [
         meta: { breadcrumb: 'Gestión de Usuarios' }
       },
       {
-        path: 'procesos-disenio',
+        path: 'proceso',
         name: 'Procesos',
         component: () => import('../modules/procesos/pages/Procesos.vue'),
         meta: { breadcrumb: 'Gestión de Procesos' },
+      },
+
+      // correccion
+      {
+        path: 'procesos/correccion',
+        name: 'correccion',
+        component: () => import('../modules/disenio/pages/Propuesta.vue'),
+        meta: { breadcrumb: 'Corrección' },
       },
 
       // Paso 1
@@ -33,55 +41,24 @@ const routes = [
         meta: { breadcrumb: 'Inscripción' },
       },
       {
-        path: 'procesos-disenio/documentos',
+        path: 'proceso/documentos',
         name: 'documentacion',
         component: () => import('../modules/disenio/pages/Propuesta.vue'),
         meta: { breadcrumb: 'Documentación' },
       },
-      {
-        path: 'procesos-disenio/documentos/docCES',
-        name: 'DocumentoCES',
-        component: () => import('../modules/disenio/pages/documentacion/DocCES.vue'),
-        meta: { breadcrumb: 'Documento CES' },
-      },
-      {
-        path: '/procesos-disenio/documentos/convenios',
-        name: 'Convenios',
-        component: () => import('../modules/disenio/pages/documentacion/Convenios.vue'),
-        meta: { breadcrumb: 'Convenios' }
-      },
-      {
-        path: '/procesos-disenio/documentos/peritaje',
-        name: 'Peritaje',
-        component: () => import('../modules/disenio/pages/documentacion/Peritaje.vue'),
-        meta: { breadcrumb: 'Peritaje' }
-      },
-      {
-        path: '/procesos-disenio/documentos/fondo-bibliografico',
-        name: 'bibliografico',
-        component: () => import('../modules/disenio/pages/documentacion/FondoBiblio.vue'),
-        meta: { breadcrumb: 'Fondo Bibliográfico' }
-      },
-      {
-        path: '/procesos-disenio/documentos/anexos',
-        name: 'Anexos',
-        component: () => import('../modules/disenio/pages/documentacion/Anexos.vue'),
-        meta: { breadcrumb: 'Anexos' }
-      },      
-
-
-
-
-
-
-
       // Paso 2
       {
-        path: '/procesos/revision-documentacion',
-        name: 'RevisionDocumentacion',
-        component: () => import('../modules/titulacion/pages/RevisionDocumentacion.vue'),
+        path: '/proceso/revision-documentacion',
+        name: 'RevisionSec',
+        component: () => import('../modules/disenio/pages/RevisionDocumentacion.vue'),
         meta: { breadcrumb: "Revision Documentacion" },
       },
+
+
+
+
+
+
       // Paso 3
       {
         path: '/procesos/idoneidad',
