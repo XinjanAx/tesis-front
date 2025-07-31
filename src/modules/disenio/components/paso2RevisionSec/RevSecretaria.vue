@@ -5,7 +5,7 @@
         Documentación del Proponente:
       </h1>
       <span
-        class= "mb-6 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
+        class= "mb-6 font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
         @click="abrirUrl(carptaDocumentoURL)"
       >
         • Carpeta de Documentos
@@ -29,7 +29,7 @@
     </div>
 
 
-    <div class="mb-8">
+    <div class="mb-8" v-if="!aprobado">
       <label class="block mb-6 text-sm font-medium text-gray-900 dark:text-white">
         Escriba las observaciones correspondientes a los documentos (maximo 1000 caracteres)
       </label>
@@ -56,13 +56,7 @@
     </div>
       
 
-    <button
-      :disabled="loading"
-      @click="confirmarPermisos"
-      class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-    >
-      {{ loading ? 'Enviando…' : 'Enviar' }}
-    </button>
+
 
 
       <!-- Mensaje de éxito + botón Volver -->
@@ -79,10 +73,9 @@
       <!-- Modal de confirmación -->
       <div v-if="mostrarConfirmacion" class="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
         <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full shadow-xl">
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Confirmación de permisos</h3>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Confirmación</h3>
           <p class="text-sm text-gray-700 dark:text-gray-300 mb-4">
-            Antes de continuar, asegúrese de que el documento compartido en <strong>Google Drive</strong> o <strong>OneDrive</strong> tenga permisos de visualización otorgados al correo
-            <strong>fing.consejo.posgrado@uce.edu.ec</strong>.
+            Antes de continuar, confirme que ha revisado detalladamente la documentación enviada por el proponente y que esta es <strong>clara, correcta, completa</strong> y <strong>cumple con todos los requisitos establecidos</strong>.
           </p>
           <div class="flex justify-end space-x-2">
             <button @click="cancelarEnvio" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded dark:bg-gray-700 dark:text-white">
@@ -94,6 +87,12 @@
           </div>
         </div>
       </div>
+      <button v-else
+      :disabled="loading"
+      @click="validarAprobacion(aprobado)"
+      class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+      {{ loading ? 'Enviando…' : 'Enviar' }}
+    </button>
 
 
 
@@ -124,7 +123,6 @@ export default {
   },
   data() {
     return {
-      n: 1,
       url: '',
       editable: true,
       loading: false,
@@ -142,16 +140,22 @@ export default {
       },
       aprobado: null,
       carptaDocumentoURL:'',
-
-      pasoActual: {
-        estado: 'FINALIZADO',
-        descripcionEstado: 'Completado',
-        observacion: '',
+      pasoActualApr: {
+          estado: 'FINALIZADO',
+          descripcionEstado: 'Completado',
+          observacion: '',
+      },
+      pasoActualRech: {
+          estado: 'FINALIZADO',
+          descripcionEstado: 'Rechazado',
+          observacion: 'No se aprobó la documentación enviada',
       },
       pasoSiguiente: {
-        estado: 'EN_CURSO',
-        descripcionEstado: 'En curso',
-      },
+          estado: 'EN_CURSO',
+          descripcionEstado: 'En curso',
+        },
+
+
     };
   },
   mounted() {
@@ -171,30 +175,32 @@ export default {
     },
   },
   methods: {
-
-    abrirUrl(url) {
-      if (url) {
-        window.open(url, '_blank');
+    validarAprobacion(aprb) {
+      if (aprb === null) {
+        this.error = 'Por favor, seleccione una opción para aprobar o rechazar la documentación.';
+        return;
+      }
+      if (aprb) {
+        this.mostrarConfirmacion = true;
+      } else {
+        if (!this.esUrlValida(this.url)) {
+          this.error = 'Por favor, ingrese un enlace válido de Drive o OneDrive.';
+          return;
+        }
+        this.enviarUrl();
       }
     },
 
-    esUrlValida(url) {
+    abrirUrl(link) {
+      if (link) {
+        window.open(link, '_blank');
+      }
+    },
+
+    esUrlValida(link) {
       const regexDrive = /^(https?:\/\/)?(www\.)?(drive\.google\.com|docs\.google\.com)\/.+/;
       const regexOneDrive = /^(https?:\/\/)?(www\.)?(onedrive\.live|1drv\.ms|.*\.sharepoint\.com)\/.+/;
-      return regexDrive.test(url) || regexOneDrive.test(url);
-    },
-    confirmarPermisos() {
-      this.error = '';
-      const faltantes = this.requisitos.filter(r => !r.checked);
-      if (faltantes.length > 0) {
-        this.error = 'Debe marcar todos los documentos como verificados antes de enviar.';
-        return;
-      }
-      if (!this.url || !this.esUrlValida(this.url)) {
-        this.error = 'Ingrese un enlace válido de Google Drive o OneDrive.';
-        return;
-      }
-      this.mostrarConfirmacion = true;
+      return regexDrive.test(link) || regexOneDrive.test(link);
     },
     cancelarEnvio() {
       this.mostrarConfirmacion = false;
@@ -209,9 +215,9 @@ export default {
           pasoId: pasoStore.getPasoId(),
           procesoId: pasoStore.getProcesoId(),
           url: this.url,
-          nombre: 'Registro de documentación',
-          aprobado: true,
-          observacion: '',
+          nombre: this.datosVista.nombrePaso,
+          aprobado: this.aprobado,
+          observacion: this.datosVista.observacion,
           code: disenio.code,
         };
         const existe = await exiteUrlDocumento(documento.pasoId);
@@ -220,8 +226,15 @@ export default {
         } else {
           await insertarCarpetaDocumento(documento);
         }
-        await actualizarPaso(documento.pasoId, this.pasoActual);
-        await actualizarPaso(documento.pasoId + 1, this.pasoSiguiente);
+        if (this.aprobado) {
+          await actualizarPaso(documento.pasoId, this.pasoActualApr);
+          await actualizarPaso(documento.pasoId + 2, this.pasoSiguiente);
+        } else {
+          await actualizarPaso(documento.pasoId, this.pasoActualRech);
+          await actualizarPaso(documento.pasoId + 1, this.pasoSiguiente);
+        }
+        
+        
         this.exito = true;
         this.editable = false;
       } catch (e) {

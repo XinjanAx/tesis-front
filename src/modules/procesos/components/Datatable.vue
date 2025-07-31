@@ -122,9 +122,8 @@
                                 </svg>
                             </span>
                         </th>
-                        <th v-if="validarRol(ROL_PROPONENTE) && sortedprocesos[0].pasoActual === 'registro_propuesta'"
+                        <th v-if="validarRol(ROL_SECRETARIA) && sortedprocesos[0].pasoActual === 'registro_propuesta'"
                             scope="col" class="px-6 py-3">ACCIÓN</th>
-                        <!--<th v-if="validarRol(ROL_ESTUDIANTE)" scope="col" class="px-6 py-3">ACCIÓN</th>-->
                     </tr>
                 </thead>
                 <tbody>
