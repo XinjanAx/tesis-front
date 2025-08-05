@@ -138,7 +138,6 @@ export default {
 
     prepareDataDisenio() {
       return {
-        idInvolucrados: [this.usuarioLogeado.id],
         requirienteId: this.usuarioLogeado.id,
         tipoProceso: "DISENIO_MAESTRIA",
         fechaInicio: new Date().toISOString().slice(0, 19),

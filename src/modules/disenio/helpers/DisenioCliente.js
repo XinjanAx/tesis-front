@@ -2,7 +2,6 @@ import apiClient from '../../procesos/helpers/apiClient'
 
 
 export async function inscripcionDisenio(procesoDisenio) {
-  console.log('API base URL:', apiClient.defaults.baseURL);
   try {
     console.log('Datos a enviar:', procesoDisenio);
 

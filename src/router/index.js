@@ -25,27 +25,24 @@ const routes = [
         meta: { breadcrumb: 'Gestión de Procesos' },
       },
 
-      // correccion
-      {
-        path: 'procesos/correccion',
-        name: 'correccion',
-        component: () => import('../modules/disenio/pages/Propuesta.vue'),
-        meta: { breadcrumb: 'Corrección' },
-      },
-
-      // Paso 1
       {
         path: 'procesos-Inscripcion',
         name: 'incripcion',
         component: () => import('../modules/disenio/pages/Inscripcion.vue'),
         meta: { breadcrumb: 'Inscripción' },
       },
+
+
+      // Paso 1
       {
         path: 'proceso/documentos',
         name: 'documentacion',
         component: () => import('../modules/disenio/pages/Propuesta.vue'),
         meta: { breadcrumb: 'Documentación' },
       },
+      
+
+
       // Paso 2
       {
         path: '/proceso/revision-documentacion',
@@ -53,7 +50,13 @@ const routes = [
         component: () => import('../modules/disenio/pages/RevisionDocumentacion.vue'),
         meta: { breadcrumb: "Revision Documentacion" },
       },
-
+          // correccion
+      {
+        path: '/procesos/disenio/correccion-secretaria',
+        name: 'correccionSec',
+        component: () => import('../modules/disenio/pages/Propuesta.vue'),
+        meta: { breadcrumb: 'Corrección' },
+      },
 
 
 

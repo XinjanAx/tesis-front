@@ -270,7 +270,7 @@ export default {
         activo: false
       },
       roles: [ROLES.PROPONENTE],
-      rolesAutoridades: [ROLES.SECRETARIA],
+      rolesAutoridades: [ROLES.SECRETARIA,ROLES.DIRECTOR],
     }
   },
   async created() {
@@ -298,7 +298,7 @@ export default {
 
       // Si el usuario actual es ADMINISTRADOR → mostrar PROPONENTES y SECRETARIAS
       if (userRoles.includes(ROLES.ADMINISTRADOR)) {
-        return rolesUsuario.includes(ROLES.PROPONENTE) || rolesUsuario.includes(ROLES.SECRETARIA);
+        return rolesUsuario.includes(ROLES.PROPONENTE) || rolesUsuario.includes(ROLES.SECRETARIA) || rolesUsuario.includes(ROLES.DIRECTOR) ;
       }
 
       // Otros roles no pueden ver nada

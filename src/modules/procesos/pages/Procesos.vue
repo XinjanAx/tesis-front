@@ -1,8 +1,5 @@
 <template>
   <div>
-    <div v-if="procesos.length" class="absolute ml-36 mt-6">
-      <BotonRecargarDatos @click="inicializarDatos" /> 
-    </div>
     <div v-if="procesos.length">
       <Datatable ref="dataTableComponent" :procesos="processedProcesos" @showDeleteModal="openDeleteModal"
         @row-clicked="handleRowClick" />
@@ -93,15 +90,15 @@ export default {
 
     async inicializarDatos() {
       try {
+
         //obtengo el id del usuario para cargar los procesos del usuario
-
-
         const response = await apiClient.get('/persona/' + this.$authStore.user.id + '/mis-procesos');
-        //console.log('Procesos obtenidos:', response);
+        console.log('Procesos sss obtenidos-----------------:', response);
 
         this.procesos = response.data;
 
       } catch (error) {
+        
         console.error('Error al cargar los procesos:', error);
       }
     },

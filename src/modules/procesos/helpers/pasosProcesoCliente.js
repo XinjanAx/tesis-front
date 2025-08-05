@@ -25,6 +25,7 @@ export async function actualizarPaso(idPaso, paso) {
 
 
     try {
+        console.log('\n\nPaso a actualizar----:',paso);
         const response = await apiClient.put(`/paso/${idPaso}`, paso);
         console.log('El paso se actualizo:', response.data);
         return response.data;

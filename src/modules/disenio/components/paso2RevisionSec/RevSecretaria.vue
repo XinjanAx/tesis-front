@@ -36,7 +36,7 @@
       <label for="observaciones" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
         Observaciones
       </label>
-      <textarea v-model="datosVista.observacion" id="observaciones" rows="3"
+      <textarea v-model="observacionPag" id="observaciones" rows="3"
         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
         placeholder="Ingrese las observaciones"></textarea>
     </div>
@@ -54,11 +54,6 @@
       />
       <p v-if="error" class="mt-1 text-red-500 text-sm">{{ error }}</p>
     </div>
-      
-
-
-
-
       <!-- Mensaje de éxito + botón Volver -->
       <div v-if="exito" class="mt-6 p-4 bg-green-100 rounded-lg dark:bg-green-800">
         <p class="text-green-700 dark:text-green-200 mb-4">✔️ El enlace ha sido enviado correctamente.</p>
@@ -87,7 +82,7 @@
           </div>
         </div>
       </div>
-      <button v-else
+      <button v-if="vistaBtn"
       :disabled="loading"
       @click="validarAprobacion(aprobado)"
       class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
@@ -104,15 +99,17 @@
 <script>
 import BarraProgreso from '@/modules/disenio/components/BarraProgreso.vue';
 import { usePasoProcesoStore } from '@/stores/pasoStore';
+import { useProcesoStore } from '@/stores/procesoStore';
 import InstruccionesGenerales from '@/modules/disenio/components/InstruccionesGenerales.vue';
 import { insertarCarpetaDocumento, actualizarUrlDocumentoPaso, exiteUrlDocumento } from '@/modules/procesos/helpers/carpetaDocumentoCliente';
 import { obtenerProcesoDisenio } from '@/modules/disenio/helpers/DisenioCliente';
 import { useAuthStore } from "@/stores/authStore";
-import { actualizarPaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
+import { actualizarPaso, asignarResponsablePaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
 import { obtenerUrlDocumentoPaso } from '@/modules/procesos/helpers/carpetaDocumentoCliente';
 
 const pasoStore = usePasoProcesoStore();
-const disenio = await obtenerProcesoDisenio(pasoStore.getProcesoId());7
+const procesoStore = useProcesoStore();
+const disenio = await obtenerProcesoDisenio(pasoStore.getProcesoId());
 const Doc = await obtenerUrlDocumentoPaso(pasoStore.getPasoId()-1);
 
 export default {
@@ -129,6 +126,9 @@ export default {
       exito: false,
       error: '',
       mostrarConfirmacion: false,
+      vistaBtn: true,
+      observacionPag: '',
+      idResponsable: null,
       datosVista: {
         responsable: '',
         observacion: '',
@@ -148,14 +148,17 @@ export default {
       pasoActualRech: {
           estado: 'FINALIZADO',
           descripcionEstado: 'Rechazado',
-          observacion: 'No se aprobó la documentación enviada',
+          observacion: '',
       },
-      pasoSiguiente: {
+      pasoSiguienteApr: {
           estado: 'EN_CURSO',
           descripcionEstado: 'En curso',
+      },
+      pasoSiguienteRech: {
+          estado: 'EN_CURSO',
+          descripcionEstado: 'En curso',
+          
         },
-
-
     };
   },
   mounted() {
@@ -165,9 +168,8 @@ export default {
       pasoStore.getNombreResponsable().charAt(0).toUpperCase() + pasoStore.getNombreResponsable().slice(1) + ' ' +
       pasoStore.getApellidoResponsable().charAt(0).toUpperCase() + pasoStore.getApellidoResponsable().slice(1);  
     this.datosVista.code = disenio.code;
-    this.datosVista.observacion = pasoStore.paso.observacion;
     this.carptaDocumentoURL = Doc.url;
-   
+    this.idResponsable = procesoStore.getRequirienteId();    
   },
   computed: {
     authStore() {
@@ -208,6 +210,7 @@ export default {
     async enviarUrl() {
       this.mostrarConfirmacion = false;
       this.loading = true;
+      this.vistaBtn = false;
       this.error = '';
       try {
 
@@ -217,21 +220,34 @@ export default {
           url: this.url,
           nombre: this.datosVista.nombrePaso,
           aprobado: this.aprobado,
-          observacion: this.datosVista.observacion,
           code: disenio.code,
         };
         const existe = await exiteUrlDocumento(documento.pasoId);
-        if (existe) {
-          await actualizarUrlDocumentoPaso(documento);
-        } else {
-          await insertarCarpetaDocumento(documento);
-        }
         if (this.aprobado) {
+          documento.url = Doc.url;
+          if (existe) {
+            await actualizarUrlDocumentoPaso(documento);
+          } else {
+            await insertarCarpetaDocumento(documento);
+          }
+          this.pasoActualApr.observacion = this.observacionPag;
           await actualizarPaso(documento.pasoId, this.pasoActualApr);
-          await actualizarPaso(documento.pasoId + 2, this.pasoSiguiente);
+          await actualizarPaso(documento.pasoId + 2, this.pasoSiguienteApr);
+
         } else {
+          if (existe) {
+            await actualizarUrlDocumentoPaso(documento);
+          } else {
+            await insertarCarpetaDocumento(documento);
+          }
+          this.pasoSiguienteRech.idResponsable = procesoStore.getRequirienteId();
+          this.pasoActualRech.observacion = this.observacionPag;
+          console.log('---------------paso siguiente rechasado',this.pasoSiguienteRech);
+          console.log('----------- id responsable:',this.idResponsable);
+          await asignarResponsablePaso(documento.pasoId + 1,this.idResponsable);
           await actualizarPaso(documento.pasoId, this.pasoActualRech);
-          await actualizarPaso(documento.pasoId + 1, this.pasoSiguiente);
+          await actualizarPaso(documento.pasoId + 1, this.pasoSiguienteRech);
+           
         }
         
         
