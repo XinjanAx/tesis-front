@@ -6,8 +6,7 @@
       </h1>
       <span
         class= "mb-6 font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
-        @click="abrirUrl(carptaDocumentoURL)"
-      >
+        @click="abrirUrl(carptaDocumentoURL)">
         • Carpeta de Documentos
       </span>
     </div>
@@ -88,11 +87,6 @@
       class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
       {{ loading ? 'Enviando…' : 'Enviar' }}
     </button>
-
-
-
-
-
   </section>
 </template>
 
@@ -104,13 +98,13 @@ import InstruccionesGenerales from '@/modules/disenio/components/InstruccionesGe
 import { insertarCarpetaDocumento, actualizarUrlDocumentoPaso, exiteUrlDocumento } from '@/modules/procesos/helpers/carpetaDocumentoCliente';
 import { obtenerProcesoDisenio } from '@/modules/disenio/helpers/DisenioCliente';
 import { useAuthStore } from "@/stores/authStore";
-import { actualizarPaso, asignarResponsablePaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
+import { actualizarPaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
 import { obtenerUrlDocumentoPaso } from '@/modules/procesos/helpers/carpetaDocumentoCliente';
 
 const pasoStore = usePasoProcesoStore();
 const procesoStore = useProcesoStore();
 const disenio = await obtenerProcesoDisenio(pasoStore.getProcesoId());
-const Doc = await obtenerUrlDocumentoPaso(pasoStore.getPasoId()-1);
+
 
 export default {
   components: {
@@ -129,6 +123,7 @@ export default {
       vistaBtn: true,
       observacionPag: '',
       idResponsable: null,
+      carptaDocumentoURL:'',
       datosVista: {
         responsable: '',
         observacion: '',
@@ -139,7 +134,6 @@ export default {
         code:'',
       },
       aprobado: null,
-      carptaDocumentoURL:'',
       pasoActualApr: {
           estado: 'FINALIZADO',
           descripcionEstado: 'Completado',
@@ -161,15 +155,20 @@ export default {
         },
     };
   },
-  mounted() {
+  async mounted() {
     this.datosVista.responsable = pasoStore.paso.rol.charAt(0).toUpperCase() + pasoStore.paso.rol.slice(1);
     this.datosVista.fechaInicio = pasoStore.paso.fechaInicio;
     this.datosVista.persona =
       pasoStore.getNombreResponsable().charAt(0).toUpperCase() + pasoStore.getNombreResponsable().slice(1) + ' ' +
       pasoStore.getApellidoResponsable().charAt(0).toUpperCase() + pasoStore.getApellidoResponsable().slice(1);  
     this.datosVista.code = disenio.code;
+   
+    this.idResponsable = procesoStore.getRequirienteId();
+    var Doc = await obtenerUrlDocumentoPaso(pasoStore.getPasoId()-1);
+    if (!Doc) {
+      Doc = await obtenerUrlDocumentoPaso(pasoStore.getPasoId()-2);
+    }
     this.carptaDocumentoURL = Doc.url;
-    this.idResponsable = procesoStore.getRequirienteId();    
   },
   computed: {
     authStore() {
@@ -178,20 +177,28 @@ export default {
   },
   methods: {
     validarAprobacion(aprb) {
+      this.error = '';
+        
       if (aprb === null) {
         this.error = 'Por favor, seleccione una opción para aprobar o rechazar la documentación.';
         return;
       }
-      if (aprb) {
-        this.mostrarConfirmacion = true;
-      } else {
+    
+      if (!aprb) {
+        if (this.observacionPag.length > 1000) {
+          this.error = 'La observación no puede superar los 1000 caracteres.';
+          return;
+        }
         if (!this.esUrlValida(this.url)) {
           this.error = 'Por favor, ingrese un enlace válido de Drive o OneDrive.';
           return;
         }
         this.enviarUrl();
+      } else {
+        this.mostrarConfirmacion = true;
       }
     },
+
 
     abrirUrl(link) {
       if (link) {
@@ -218,13 +225,14 @@ export default {
           pasoId: pasoStore.getPasoId(),
           procesoId: pasoStore.getProcesoId(),
           url: this.url,
-          nombre: this.datosVista.nombrePaso,
+          nombre: 'documentación',
           aprobado: this.aprobado,
           code: disenio.code,
         };
-        const existe = await exiteUrlDocumento(documento.pasoId);
+        const existe = await exiteUrlDocumento(documento.pasoId,documento.nombre);
+        console.log('\nexistedocumentos:',existe); 
         if (this.aprobado) {
-          documento.url = Doc.url;
+          documento.url = this.carptaDocumentoURL;
           if (existe) {
             await actualizarUrlDocumentoPaso(documento);
           } else {
@@ -232,6 +240,7 @@ export default {
           }
           this.pasoActualApr.observacion = this.observacionPag;
           await actualizarPaso(documento.pasoId, this.pasoActualApr);
+
           await actualizarPaso(documento.pasoId + 2, this.pasoSiguienteApr);
 
         } else {
@@ -242,9 +251,6 @@ export default {
           }
           this.pasoSiguienteRech.idResponsable = procesoStore.getRequirienteId();
           this.pasoActualRech.observacion = this.observacionPag;
-          console.log('---------------paso siguiente rechasado',this.pasoSiguienteRech);
-          console.log('----------- id responsable:',this.idResponsable);
-          await asignarResponsablePaso(documento.pasoId + 1,this.idResponsable);
           await actualizarPaso(documento.pasoId, this.pasoActualRech);
           await actualizarPaso(documento.pasoId + 1, this.pasoSiguienteRech);
            

@@ -35,8 +35,8 @@ import InstruccionesGenerales from '@/modules/disenio/components/InstruccionesGe
 import DescargarFormularios from '@/modules/disenio/components/DescargarForm.vue';
 import { useAuthStore } from "@/stores/authStore";
 import { formatFecha } from '@/utils/dateUtils.js';
-import PropProponente from '../components/paso1Documentacion/PropProponente.vue';
-import PropOtros from '../components/paso1Documentacion/PropOtros.vue';
+import PropProponente from '../components/PropProponente.vue';
+import PropOtros from '../components/VistaOtros.vue';
 
 const pasoStore = usePasoProcesoStore();
 

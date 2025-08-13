@@ -28,6 +28,8 @@ export async function obtenerUrlDocumentoPaso(idPaso) {
 export async function actualizarUrlDocumentoPaso(documento) {
   try {
     const pasoId = documento.pasoId;
+    console.log('\n----------id actualizar documento',pasoId);
+    
     const nombre = encodeURIComponent(documento.nombre); // importante para espacios u otros caracteres
     const response = await apiClient.put(
       `/carpeta-documento/paso/${pasoId}/nombre/${nombre}`,

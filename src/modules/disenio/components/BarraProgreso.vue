@@ -79,6 +79,7 @@ export default {
         'Revisión Vicerrectorado académico',
         'Revisión Consejo Vicerrectorado',
         'Revisión HCU',
+        'Revisión CES',
       ]
     },
     currentStepIndex() {

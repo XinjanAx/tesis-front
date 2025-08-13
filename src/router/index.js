@@ -26,7 +26,7 @@ const routes = [
       },
 
       {
-        path: 'procesos-Inscripcion',
+        path: 'Inscripcion',
         name: 'incripcion',
         component: () => import('../modules/disenio/pages/Inscripcion.vue'),
         meta: { breadcrumb: 'Inscripción' },
@@ -37,7 +37,7 @@ const routes = [
       {
         path: 'proceso/documentos',
         name: 'documentacion',
-        component: () => import('../modules/disenio/pages/Propuesta.vue'),
+        component: () => import('../modules/disenio/pages/Paso1Propuesta.vue'),
         meta: { breadcrumb: 'Documentación' },
       },
       
@@ -47,64 +47,117 @@ const routes = [
       {
         path: '/proceso/revision-documentacion',
         name: 'RevisionSec',
-        component: () => import('../modules/disenio/pages/RevisionDocumentacion.vue'),
+        component: () => import('../modules/disenio/pages/Paso2RevisionDocumentacion.vue'),
         meta: { breadcrumb: "Revision Documentacion" },
       },
-          // correccion
+      //  |correccion
       {
-        path: '/procesos/disenio/correccion-secretaria',
+        path: '/proceso/correccion-secretaria',
         name: 'correccionSec',
-        component: () => import('../modules/disenio/pages/Propuesta.vue'),
-        meta: { breadcrumb: 'Corrección' },
+        component: () => import('../modules/disenio/pages/Paso2_Correccion.vue'),
+        meta: { breadcrumb: 'Corrección_2' },
       },
-
-
 
 
 
       // Paso 3
       {
-        path: '/procesos/idoneidad',
-        name: 'Idoneidad',
-        component: () => import('../modules/titulacion/pages/IdoneidadPlan.vue'),
-        meta: { breadcrumb: "Idoneidad" },
+        path: '/proceso/revision-direccion',
+        name: 'RevDirPos',
+        component: () => import('../modules/disenio/pages/Paso3RevisionDireccion.vue'),
+        meta: { breadcrumb: "Revisión de Dirrección de posgrado" },
       },
-      // Paso 3.1
+      //  |Correccion
       {
-        path: '/procesos/correccion-plan',
-        name: 'CorreccionPlan',
-        component: () => import('../modules/titulacion/pages/CorreccionPlan.vue'),
+        path: '/proceso/correccion-direccion',
+        name: 'CorreccionDir',
+        component: () => import('../modules/disenio/pages/Paso3_Correccion.vue'),
         meta: { breadcrumb: "Correccion" },
       },
 
+
+
       // Paso 4
       {
-        path: '/procesos/aprobacion-plan',
-        name: 'AprobacionPlan',
-        component: () => import('../modules/titulacion/pages/AprobacionPlan.vue'),
-        meta: { breadcrumb: "Aprobacion" },
+        path: '/proceso/revision-consejo',
+        name: 'RevisionConsP',
+        component: () => import('../modules/disenio/pages/Paso4RevisionConsejoP.vue'),
+        meta: { breadcrumb: "Revisión de Dirrección de posgrado" },
       },
+      //  |Correccion
+      {
+        path: '/proceso/correccion-consejo',
+        name: 'CorreccionConsP',
+        component: () => import('../modules/disenio/pages/Paso4_Correccion.vue'),
+        meta: { breadcrumb: "Correccion" },
+      },
+
+
       // Paso 5
       {
-        path: '/procesos/desarrollo',
-        name: 'Desarrollo',
-        component: () => import('../modules/titulacion/pages/Desarrollo.vue'),
-        meta: { breadcrumb: "Desarrollo" },
+        path: '/proceso/revision-facultad',
+        name: 'RevisionFac',
+        component: () => import('../modules/disenio/pages/Paso5RevisionConsejoFac.vue'),
+        meta: { breadcrumb: "Revisión del Consejo directivo de facultad" },
       },
+      //  |Correccion
+      {
+        path: '/proceso/correccion-facultad',
+        name: 'CorreccionFac',
+        component: () => import('../modules/disenio/pages/Paso5_Correccion.vue'),
+        meta: { breadcrumb: "Correccion" },
+      },
+
+
+
+      // Paso 6
+      {
+        path: '/proceso/revision-general',
+        name: 'RevisionDirG',
+        component: () => import('../modules/disenio/pages/Paso6RevisionDireccionGen.vue'),
+        meta: { breadcrumb: "Revisión de Dirrección general de posgrado" },
+      },
+      //  |Correccion
+      {
+        path: '/proceso/correccion-general',
+        name: 'CorreccionDirGen',
+        component: () => import('../modules/disenio/pages/Paso6_Correccion.vue'),
+        meta: { breadcrumb: "Correccion" },
+      },
+
+
       // Paso 7
       {
-        path: '/procesos/reporte-anti-plagio',
-        name: 'Reporte Anti Plagio',
-        component: () => import('../modules/titulacion/pages/AntiPlagio.vue'),
-        meta: { breadcrumb: "Reporte Anti Plagio" },
+        path: '/proceso/revision-vicerrectorado',
+        name: 'RevisionVice',
+        component: () => import('../modules/disenio/pages/Paso7RevisionVicerrectorado.vue'),
+        meta: { breadcrumb: "Revisión de Vicerrectorado académico" },
       },
+      //  |Correccion
+      {
+        path: '/proceso/correccion-vicerrectorado',
+        name: 'CorreccionVice',
+        component: () => import('../modules/disenio/pages/Paso7_Correccion.vue'),
+        meta: { breadcrumb: "Correccion" },
+      },
+
+
       // Paso 8
       {
-        path: '/procesos/designacion-lectores',
-        name: 'Designacion Lectores',
-        component: () => import('../modules/titulacion/pages/DesignacionLectores.vue'),
-        meta: { breadcrumb: "Designacion Lectores" },
+        path: '/proceso/revision-consejo-vicerrectorado',
+        name: 'RevisioConsVice',
+        component: () => import('../modules/disenio/pages/Paso8RevisionConsejoVice.vue'),
+        meta: { breadcrumb: "Revisión del Consejo de Vicerrectorado académico" },
       },
+      //  |Correccion
+      {
+        path: '/proceso/correccion-consejo-vicerrectorado',
+        name: 'CorreccionVice',
+        component: () => import('../modules/disenio/pages/Paso8_Correccion.vue'),
+        meta: { breadcrumb: "Correccion" },
+      },
+
+
       // Paso 9
       {
         path: '/procesos/revision-lector1',

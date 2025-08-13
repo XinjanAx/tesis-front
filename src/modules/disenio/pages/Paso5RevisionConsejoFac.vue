@@ -7,16 +7,16 @@
       </div>
       <div class="mb-8">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p class="text-gray-900 dark:text-white">Responsable: {{ datosVistaDoc.responsable }}</p>
+        <p class="text-gray-900 dark:text-white">Responsable (Pregunrar Nombres): {{ datosVistaDoc.responsable }}</p>
         <p class="text-gray-900 dark:text-white">Nombre: {{ datosVistaDoc.persona }}</p>
         <p class="text-gray-900 dark:text-white"><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 
       <div v-if="showEsResponsablePaso">
-        <RevSecretaria />
+        <Revision/>
       </div>
       <div v-else>
-        <RevOtros-otros/>
+        <VistaOtros/>
       </div>
 
   </div>
@@ -30,8 +30,8 @@ import TablaSeguimientoPaso from '../components/TablaSeguimiento.vue';
 import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
-import RevOtros from '../components/paso2RevisionSec/RevOtros.vue';
-import RevSecretaria from '../components/paso2RevisionSec/RevSecretaria.vue';
+import VistaOtros from '../components/VistaOtros.vue';
+import Revision from '../components/Revision.vue';
 
 const pasoStore = usePasoProcesoStore();
 
@@ -39,18 +39,18 @@ export default {
   components: {
     BarraProgreso,
     TablaSeguimientoPaso,
-    RevOtros,
-    RevSecretaria
+    VistaOtros,
+    Revision
   },
 
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 2,
+      n: 5,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Revisión de documentación',
+        nombrePaso: 'Revisión del Consejo directivo de facultad',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,
