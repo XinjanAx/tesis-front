@@ -1,15 +1,15 @@
 <template>
   <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
-      <h1 class="text-4xl font-bold text-center mb-4">Proceso de Diseño</h1>
+      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Proceso de Diseño</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />
       </div>
-      <div class="mb-8">
+      <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p class="text-gray-900 dark:text-white">Responsable (Pregunrar Nombre secretaria): {{ datosVistaDoc.responsable }}</p>
-        <p class="text-gray-900 dark:text-white">Nombre: {{ datosVistaDoc.persona }}</p>
-        <p class="text-gray-900 dark:text-white"><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
+        <p>Responsable (Preguntar): {{ datosVistaDoc.responsable }}</p>
+        <p>Nombre: {{ datosVistaDoc.persona }}</p>
+        <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 
       <div v-if="showEsResponsablePaso">

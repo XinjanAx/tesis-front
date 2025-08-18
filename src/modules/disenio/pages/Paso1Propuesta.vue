@@ -2,18 +2,17 @@
   <section class="mb-10">
     <div class="max-w-full mx-auto rounded-lg shadow-md text-gray-900 dark:text-white p-10 dark:bg-gray-800 dark:border-gray-700">
       <!-- Encabezado -->
-      <h1 class="text-4xl font-bold text-center mb-4">Proceso de Diseño</h1>
+      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Proceso de Diseño</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />
       </div>
 
-      <!-- Sección de información principal -->
-      <div class="mb-8">
-        <h2 class="text-2xl font-medium mb-4">Paso 1. {{ datosVistaPropuesta.nombrePaso }}</h2>
-        <p class="text-gray-900 dark:text-white">Responsable: {{ datosVistaPropuesta.responsable }}</p>
-        <p class="text-gray-900 dark:text-white">Nombre: {{ datosVistaPropuesta.persona }}</p>
-        <p class="text-gray-900 dark:text-white"><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaPropuesta.fechaInicio) }}</p>
+      <div class="mb-8 text-gray-900 dark:text-white">
+        <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
+        <p>Responsable (Preguntar): {{ datosVistaDoc.responsable }}</p>
+        <p>Nombre: {{ datosVistaDoc.persona }}</p>
+        <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 
       <div v-if="showEsResponsablePaso">

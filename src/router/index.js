@@ -160,11 +160,14 @@ const routes = [
 
       // Paso 9
       {
-        path: '/procesos/revision-lector1',
-        name: 'Revisión Lector 1',
-        component: () => import('../modules/titulacion/pages/RevisionLectorUno.vue'),
-        meta: { breadcrumb: "Revisión Lector 1" },
+        path: '/proceso/revision-HCU',
+        name: 'Revisión HCU',
+        component: () => import('../modules/disenio/pages/Paso9AprovacionHCU.vue'),
+        meta: { breadcrumb: "Revisión HCU" },
       },
+
+
+
       {
         path: '/procesos/revision-lector2',
         name: 'Revisión Lector 2',

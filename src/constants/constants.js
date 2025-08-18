@@ -33,8 +33,8 @@ export const MAP_PASOS_RUTAS = {
         "correccion_dir_gen": "/proceso/correccion-vicerrectorado",
     "revision_consejo_vice": "/proceso/revision-consejo-vicerrectorado",
         "correccion_cons_vice": "/proceso/correccion-consejo-vicerrectorado",
-    "revision_HCU": "/procesos/revision-HCU",
-    "revision_CES": "/procesos/revision-CES",
+    "revision_HCU": "/proceso/revision-HCU",
+    "revision_CES": "/proceso/revision-CES",
 };
 export const MAP_DOCUMENTO_RUTAS = {
     "formulario_ces": "DocumentoCES",
