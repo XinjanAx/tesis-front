@@ -13,7 +13,7 @@
       </div>
 
       <div v-if="showEsResponsablePaso">
-        <Revision/>
+        <AprovacionSup/>
       </div>
       <div v-else>
         <VistaOtros/>
