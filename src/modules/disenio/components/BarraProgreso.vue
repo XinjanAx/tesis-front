@@ -70,17 +70,20 @@ export default {
   computed: {
     steps() {
       return [
-        'Generación de documentos',
-        'Revisión Secretaría  ',
-        'Revisión Dirección posgrado',
-        'Revisión Consejo posgrado ',
-        'Revisión Consejo  facultad',
-        'Revisión Dirección general',
-        'Revisión Vicerrectorado académico',
-        'Revisión Consejo Vicerrectorado',
+        'Presentar perfil y cronograma',
+        'Evaluación del perfil y cronograma',
+        'Asesoría de la Unidad de Posgrado',
+        'Desarrollar programa y anexos',
+        'Revisión del programa',
+        'Revisión de Dirección de Posgrado',
+        'Revisión del Consejo de Posgrado',
+        'Revisión del Consejo de Facultad',
+        'Revisión de la Dirección General de Posgrado',
+        'Revisión del Vicerrectorado Académico',
+        'Revisión del Consejo de Vicerrectorado',
         'Revisión HCU',
         'Revisión CES',
-      ]
+      ];
     },
     currentStepIndex() {
       return this.currentStep - 1

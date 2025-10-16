@@ -180,16 +180,27 @@
                             </div>
 
                         </td>
-                        <td v-if="validarRol(ROL_PROPONENTE)" class="px-6 py-4 whitespace-nowrap">
+                        <td v-if="validarRol(ROL_SECRETARIA) && process.estado?.trim().toLowerCase() !== 'finalizado'" class="px-6 py-4 whitespace-nowrap">
 
                             <button @click.stop="initDelete(process.procesoId)"
                                 class="flex items-center gap-2 text-white  transition-colors px-3 py-2 rounded-lg hover:bg-blue-700 bg-blue-500 ">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
-                                    <path
-                                        d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                  <!-- Tapa -->
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2" />
+
+                                  <!-- Línea superior -->
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 6h18" />
+
+                                  <!-- Cuerpo del bote -->
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" />
+
+                                  <!-- Líneas interiores -->
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 11v6M14 11v6" />
                                 </svg>
                             </button>
                         </td>
@@ -219,28 +230,46 @@
             </template>
         </fwb-modal>
 
-        <fwb-modal v-if="showConfirmationModal" size="md" @close="showConfirmationModal = false">
-            <template #body>
-                <svg class="w-16 h-16 mx-auto text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-                <div class="text-center">
-                    <h3 class="mt-5 mb-6 text-lg text-gray-500 dark:text-gray-400">
-                        ¿Está seguro que desea modificar este proceso?
-                    </h3>
-                    <div class="flex justify-center gap-4">
-                        <fwb-button @click="confirmarEliminarProceso" color="blue" size="lg">
-                            Confirmar
-                        </fwb-button>
-                        <fwb-button @click="showConfirmationModal = false" color="light" size="lg">
-                            Cancelar
-                        </fwb-button>
-                    </div>
-                </div>
-            </template>
-        </fwb-modal>
+<fwb-modal v-if="showConfirmationModal" size="md" @close="showConfirmationModal = false">
+  <template #body>
+    <svg
+      class="w-16 h-16 mx-auto text-red-600"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Tapa -->
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+      <!-- Línea superior -->
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 6h18" />
+      <!-- Cuerpo del bote -->
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+      <!-- Líneas interiores -->
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M10 11v6M14 11v6" />
+    </svg>
+
+    <div class="text-center">
+      <h3 class="mt-5 mb-6 text-lg text-gray-500 dark:text-gray-400">
+        ¿Está seguro que desea ELIMINAR este proceso?
+      </h3>
+      <div class="flex justify-center gap-4">
+        <fwb-button @click="confirmarEliminarProceso" color="blue" size="lg">
+          Confirmar
+        </fwb-button>
+        <fwb-button @click="showConfirmationModal = false" color="light" size="lg">
+          Cancelar
+        </fwb-button>
+      </div>
+    </div>
+  </template>
+</fwb-modal>
+
         <div class="mt-4 text-sm text-gray-500">
             Mostrando 1 a {{ filteredprocesos.length }} de {{ procesos.length }} registros
         </div>
@@ -387,7 +416,7 @@ export default {
             this.showConfirmationModal = false;
         },
 
-        selectRow(process) {
+        selectRow(process) {          
             //guardo los datos del proceso General en store
             this.guardarProcesoStore(process);
             //tomas el idProceso de la fila de la tabla y en nombre del paso actual

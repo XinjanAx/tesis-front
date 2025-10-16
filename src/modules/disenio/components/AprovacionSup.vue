@@ -162,7 +162,7 @@ export default {
       this.error = '';
         
       if (aprb === null) {
-        this.error = 'Por favor, seleccione una opción para aprobar';
+        this.error = 'Por favor, seleccione la opción para aprobar';
         return;
       }
     
@@ -214,7 +214,6 @@ export default {
         const existe = await exiteUrlDocumento(documento.pasoId,documento.nombre);
         console.log('\nexistedocumentos:',existe); 
         if (this.aprobado) {
-          documento.url = this.carptaDocumentoURL;
           if (existe) {
             await actualizarUrlDocumentoPaso(documento);
           } else {

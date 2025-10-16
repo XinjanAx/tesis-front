@@ -1,7 +1,11 @@
 <template>
   <section class="mb-10">
     <div class="mb-8">
-      <DescargarFormularios />
+      <DescargarGuias />
+    </div>
+
+    <div class="mb-8">
+      <InstruccionesGenerales />
     </div>
 
     <!-- Formulario editable para el responsable -->
@@ -20,16 +24,9 @@
             </li>
           </ul>
         </div>
-
-        <div class="mb-4 w-full md:w-1/2">
-          <span>NOTA:</span>
-          <p>Por favor, adjunte todos los documentos que considere relevantes.</p>
-        </div>
       </div>
 
-      <div class="mb-8">
-        <InstruccionesGenerales />
-      </div>
+
 
       <label for="formulario-url" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
         Ingrese el enlace de la documentacion completado en su totalidad y de forma precisa. Asegúrese de que el contenido sea correcto antes de enviarlo.
@@ -50,22 +47,6 @@
       >
         {{ loading ? 'Enviando…' : 'Enviar' }}
       </button>
-    </div>
-
-    <!-- Vista de solo lectura para secretaria o director -->
-    <div v-else-if="tieneRolSecretariaODirector">
-      <div class="mb-8 p-4 bg-blue-100 rounded-lg dark:bg-blue-900">
-        <h3 class="text-lg font-semibold text-blue-800 dark:text-white mb-2">Documentación enviada por el responsable</h3>
-        <p class="text-sm text-gray-700 dark:text-gray-300">
-          Esta sección muestra un resumen del estado actual de la documentación ingresada por el proponente. Puede revisar la información pero no realizar modificaciones.
-        </p>
-        <p class="mt-4 text-sm dark:text-white">
-          <strong>Enlace registrado:</strong><br />
-          <a :href="url" target="_blank" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
-            {{ url }}
-          </a>
-        </p>
-      </div>
     </div>
 
     <!-- Mensaje de éxito + botón Volver -->
@@ -102,7 +83,7 @@
 
 <script>
 import InstruccionesGenerales from '@/modules/disenio/components/InstruccionesGenerales.vue';
-import DescargarFormularios from '@/modules/disenio/components/DescargarForm.vue';
+import DescargarGuias from '@/modules/disenio/components/DescargarGuias.vue';
 import { insertarCarpetaDocumento, actualizarUrlDocumentoPaso, exiteUrlDocumento } from '@/modules/procesos/helpers/carpetaDocumentoCliente';
 import { obtenerProcesoDisenio } from '@/modules/disenio/helpers/DisenioCliente';
 import { usePasoProcesoStore } from '@/stores/pasoStore';
@@ -114,7 +95,7 @@ const disenio = await obtenerProcesoDisenio(pasoStore.getProcesoId());
 export default {
   components: {
     InstruccionesGenerales,
-    DescargarFormularios,
+    DescargarGuias,
   },
   data() {
     return {
@@ -134,25 +115,12 @@ export default {
         descripcionEstado: 'En curso',
       },
       requisitos: [
-        { nombre: 'Propuesta de una maestría', checked: false },
-        { nombre: 'Anexo 2.5 Convenios', checked: false },
-        { nombre: 'Anexo 4.1 Análisis de pertinencia', checked: false },
-        { nombre: 'Anexo 4.1 Encuesta Estudio de demanda y empleabilidad', checked: false },
-        { nombre: 'Anexo 5.3 Malla curricular', checked: false },
-        { nombre: 'Anexo 6.1 Laboratorios y/o talleres', checked: false },
-        { nombre: 'Anexo 6.2 Fondo bibliográfico', checked: false },
-        { nombre: 'Anexo 7.2 Información financiera/justificación', checked: false },
-        { nombre: 'Anexo 7.2 Estudio técnico para la fijación de aranceles', checked: false },
-        { nombre: 'Anexo 8.1 Justificación de los perfiles propuestos', checked: false },
-        { nombre: 'Anexo 9 Peritaje académico', checked: false },
+        { nombre: 'Perfil de la propuesta de una maestría', checked: false },
+        { nombre: 'Cronograma', checked: false },
       ],
     };
   },
-  computed: {
-    tieneRolSecretariaODirector() {
-      return pasoStore.getRol() === 'secretaria' || pasoStore.getRol() === 'director';
-    },
-  },
+
   methods: {
     esUrlValida(url) {
       const regexDrive = /^(https?:\/\/)?(www\.)?(drive\.google\.com|docs\.google\.com)\/.+/;

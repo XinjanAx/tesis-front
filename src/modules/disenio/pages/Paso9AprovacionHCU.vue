@@ -31,7 +31,7 @@ import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
 import VistaOtros from '../components/VistaOtros.vue';
-import AprovacionSup from '../components/AprovacionSup.vue';
+import AprovacionSup from '../components/Revision.vue';
 
 const pasoStore = usePasoProcesoStore();
 
@@ -46,11 +46,11 @@ export default {
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 9,
+      n: 12,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Aprovación del Honorable consejo universitario (HCU)',
+        nombrePaso: 'Revisión del Honorable consejo universitario (HCU)',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

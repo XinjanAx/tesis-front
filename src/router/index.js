@@ -32,10 +32,39 @@ const routes = [
         meta: { breadcrumb: 'Inscripción' },
       },
 
+// Paso 0.1
+      {
+        path: 'proceso/presentacion-perfil-cronograma',
+        name: 'perfil',
+        component: () => import('../modules/disenio/pages/Apaso1_perfil.vue'),
+        meta: { breadcrumb: 'Perfil y Cronograma' },
+      },
+// Paso 0.2
+      {       
+        path: 'proceso/evaluacion-perfil-cronograma',
+        name: 'Evalucaión de perfil',
+        component: () => import('../modules/disenio/pages/APaso2_RevisionPerfil.vue'),
+        meta: { breadcrumb: 'Perfil y Cronograma' },
+      },
+            //  |correccion
+      {
+        path: 'proceso/correccion-perfil',
+        name: 'correccion perfil',
+        component: () => import('../modules/disenio/pages/APaso2Correccion.vue'),
+        meta: { breadcrumb: 'Corrección_2' },
+      },
+// Paso 0.3
+      {
+        path: 'proceso/asesoria-unidad-posgrado',
+        name: 'AsesoriaUnidadPosgrado',
+        component: () => import('../modules/disenio/pages/APaso3_AsesoriaDir.vue'),
+        meta: { breadcrumb: 'Perfil y Cronograma' },
+      },
+
 
       // Paso 1
       {
-        path: 'proceso/documentos',
+        path: 'proceso/desarrollo-programa-anexos',
         name: 'documentacion',
         component: () => import('../modules/disenio/pages/Paso1Propuesta.vue'),
         meta: { breadcrumb: 'Documentación' },
@@ -55,7 +84,7 @@ const routes = [
         path: '/proceso/correccion-secretaria',
         name: 'correccionSec',
         component: () => import('../modules/disenio/pages/Paso2_Correccion.vue'),
-        meta: { breadcrumb: 'Corrección_2' },
+        meta: { breadcrumb: 'Corrección_3' },
       },
 
 
@@ -165,37 +194,37 @@ const routes = [
         component: () => import('../modules/disenio/pages/Paso9AprovacionHCU.vue'),
         meta: { breadcrumb: "Revisión HCU" },
       },
-
-
-
+            //  |Correccion
       {
-        path: '/procesos/revision-lector2',
-        name: 'Revisión Lector 2',
-        component: () => import('../modules/titulacion/pages/RevisionLectorDos.vue'),
-        meta: { breadcrumb: "Revisión Lector 2" },
+        path: '/proceso/correccion-HCU',
+        name: 'CorreccionHCU',
+        component: () => import('../modules/disenio/pages/Paso9_Correccion.vue'),
+        meta: { breadcrumb: "Correccion" },
       },
+
       // Paso 10
       {
-        path: '/procesos/observacion-lectores',
-        name: 'Observacion lectores',
-        component: () => import('../modules/titulacion/pages/CorreccionObservacionLectores.vue'),
-        meta: { breadcrumb: "Observacion lectores" },
-      },
-      // Paso 11
-      {
-        path: '/procesos/documentacion-defensa',
-        name: 'Documentacion defensa',
-        component: () => import('../modules/titulacion/pages/DocumentacionDefensa.vue'),
-        meta: { breadcrumb: "Formulario CES" },
-      },
-      // Paso 12
-      {
-        path: '/procesos/defensa',
-        name: 'Defensa',
-        component: () => import('../modules/titulacion/pages/Defensa.vue'),
-        meta: { breadcrumb: "Defensa" },
+        path: '/proceso/revision-CES',
+        name: 'Revisión CES',
+        component: () => import('../modules/disenio/pages/Paso10AprovacionCES.vue'),
+        meta: { breadcrumb: "Revisión HCU" },
       },
 
+            //  |Correccion
+      {
+        path: '/proceso/correccion-HCU',
+        name: 'CorreccionCES',
+        component: () => import('../modules/disenio/pages/Paso10_Correccion.vue'),
+        meta: { breadcrumb: "Correccion" },
+      },
+
+      //Resumen
+      {
+        path: '/proceso/resumen',
+        name: 'Resumen',
+        component: () => import('../modules/disenio/pages/Resumen.vue'),
+        meta: { breadcrumb: "resumen" },
+      },
     ]
   },
 

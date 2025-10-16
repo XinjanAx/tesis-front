@@ -107,32 +107,43 @@ export default {
   methods: {
     async inscribirProcesoDisenio() {
       if (this.usuarioLogeado.activo === false) {
-        this.showError('No puede iniciar el proceso porque no ha cumplido con los requisitos previos. Por favor, contacte a la Secretaría de Posgrados.')
-        return
+        this.showError('No puede iniciar el proceso porque no ha cumplido con los requisitos previos. Por favor, contacte a la Secretaría de Posgrados.');
+        return;
       }
 
-      const proceso = await obtenerMisProcesos(this.usuarioLogeado.id).then(response =>
-        response.find(proceso => proceso.requirienteId === this.usuarioLogeado.id)
-      )
-      if (proceso) {
-        this.mostrarModalAdvertencia = true
-        this.mensajeError = 'Ya tienes un diseño de maestría en curso'
-        return
+      const procesos = await obtenerMisProcesos(this.usuarioLogeado.id);
+
+      // ✅ Verifica si existe algún proceso de diseño de maestría no finalizado
+      const tieneProcesoEnCurso = procesos.some(
+        proceso =>
+          proceso.requirienteId === this.usuarioLogeado.id &&
+          proceso.tipoProceso === 'DISENIO_MAESTRIA' &&
+          !proceso.finalizado
+      );
+
+      if (tieneProcesoEnCurso) {
+        this.mostrarModalAdvertencia = true;
+        this.mensajeError = 'Ya tienes un diseño de maestría en curso';
+        return;
       }
 
-      this.showConfirmationModal = true
+      this.showConfirmationModal = true;
     },
 
     async confirmInscription() {
       try {
-        this.showConfirmationModal = false
-        const datasProcesoDisenio = this.prepareDataDisenio()
-        !await inscripcionDisenio(datasProcesoDisenio)
-          ? this.$router.push({ name: 'Procesos' })
-          : this.showError('Error al realizar la inscripción')
+        this.showConfirmationModal = false;
+        const datasProcesoDisenio = this.prepareDataDisenio();
+        const exito = await inscripcionDisenio(datasProcesoDisenio);
+
+        if (!exito) {
+          this.$router.push({ name: 'Procesos' });
+        } else {
+          this.showError('Error al realizar la inscripción');
+        }
       } catch (error) {
-        console.error('Error en la inscripción:', error)
-        this.showError('Error al realizar la inscripción front')
+        console.error('Error en la inscripción:', error);
+        this.showError('Error al realizar la inscripción front');
       }
     },
 
@@ -146,19 +157,21 @@ export default {
     },
 
     showError(message) {
-      this.validationMessage = message
-      this.showConfirmationModal = true
+      this.validationMessage = message;
+      this.showConfirmationModal = true;
     }
   },
+
   async mounted() {
     try {
-      this.usuarioLogeado = await obtenerPersona(authStore.user.idKeycloak)
+      this.usuarioLogeado = await obtenerPersona(authStore.user.idKeycloak);
     } catch (error) {
-      console.error("Error obteniendo datos personales:", error)
+      console.error("Error obteniendo datos personales:", error);
     }
   }
 }
 </script>
+
 
 <style>
 ::-webkit-scrollbar {

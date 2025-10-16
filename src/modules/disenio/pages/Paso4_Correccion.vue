@@ -46,7 +46,7 @@ export default {
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 4,
+      n: 7,
       datosVistaDoc: {
         responsable: '',
         observacion: '',

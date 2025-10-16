@@ -39,7 +39,7 @@ export const useAuthStore = defineStore('storeAuth', {
       console.log("user: " + this.user.name);
       console.log("email: " + this.user.email);
       console.log("roles: " + this.user.roles);
-      console.log("token: " + this.user.token);
+      //console.log("token: " + this.user.token);
       console.log("id: " + this.user.id);
     },
 

@@ -19,7 +19,6 @@ import { FwbButton, FwbModal } from 'flowbite-vue'
 import Datatable from '../components/Datatable'
 import apiClient from '../helpers/apiClient'
 import BotonRecargarDatos from '@/modules/procesos/components/BotonRecargarDatos.vue';
-import { actualizarPasoStore, obtenerRutaPaso } from '@/utils/recargarDatosUtils';
 import { obtenerPersona } from "@/modules/users/helpers/personaCliente"
 import { usePasoProcesoStore } from '@/stores/pasoStore';
 import MensajeNoExisteProcesos from '@/modules/disenio/components/MensajeNoExisteProcesos.vue';
@@ -93,7 +92,7 @@ export default {
 
         //obtengo el id del usuario para cargar los procesos del usuario
         const response = await apiClient.get('/persona/' + this.$authStore.user.id + '/mis-procesos');
-        console.log('Procesos sss obtenidos-----------------:', response);
+        console.log('Procesos sss obtenidos', response);
 
         this.procesos = response.data;
 
@@ -142,12 +141,24 @@ export default {
 
       try {
         const responsePasosProceso = await apiClient.get(`/proceso/${processId}/pasos`)
+
+        console.log("--------- proseso id",processId);
+        
+        console.log(responsePasosProceso.data);
+        
+        console.log(pasoActualTabla);
+        
         const pasoActualObtenido = this.filtrarNombrePasoActual(responsePasosProceso.data, pasoActualTabla)
         
         if (pasoActualObtenido === null) {
-
+          if (responsePasosProceso.data !== null) {
+            pasoStore.setProcesoId(processId);
+            this.redirigirVistaPorRol('resumen');
+            return;
+          }
           alert('Se produjo un error en la carga de los pasos del proceso, actualice la página');
-          this.inicializarDatos();       
+          
+          this.inicializarDatos();   
           return;
         }
         

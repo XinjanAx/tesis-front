@@ -18,31 +18,47 @@ export const ESTADOS_PASO = {
 };
 
 export const MAP_PASOS_RUTAS = {
-    "generacion_documentacion": "/proceso/documentos",
-    "revision_secretaria": "/proceso/revision-documentacion",
-        "correccion_sec": "/proceso/correccion-secretaria",
-    "revision_direccion_p": "/proceso/revision-direccion",
-        "correccion_direccion_p": "/proceso/correccion-direccion",
-    "revision_consejo_p": "/proceso/revision-consejo",
-        "correccion_consejo_p": "/proceso/correccion-consejo",
-    "revision_consejo_fac": "/proceso/revision-facultad",
-        "correccion_fac": "/proceso/correccion-facultad",
-    "revision_direccion_gen": "/proceso/revision-general",
-        "correccion_direccion_gen": "/proceso/correccion-general",
-    "revision_vicerrectorado": "/proceso/revision-vicerrectorado",
-        "correccion_dir_gen": "/proceso/correccion-vicerrectorado",
-    "revision_consejo_vice": "/proceso/revision-consejo-vicerrectorado",
-        "correccion_cons_vice": "/proceso/correccion-consejo-vicerrectorado",
-    "revision_HCU": "/proceso/revision-HCU",
-    "revision_CES": "/proceso/revision-CES",
+  "Presentar perfil y cronograma": "/proceso/presentacion-perfil-cronograma",
+
+  "Evaluación del perfil y cronograma": "/proceso/evaluacion-perfil-cronograma",
+  "Corrección del perfil/cronograma": "/proceso/correccion-perfil",
+  
+  "Asesoría de la Unidad de Posgrado": "/proceso/asesoria-unidad-posgrado",
+
+  "Desarrollar programa y anexos": "/proceso/desarrollo-programa-anexos",
+
+  "Revisión de documentación": "/proceso/revision-documentacion",
+  "Corrección solicitada por Secretaría": "/proceso/correccion-secretaria",
+
+  "Revisión de Dirección de Posgrado": "/proceso/revision-direccion",
+  "Corrección solicitada por Dirección de Posgrado": "/proceso/correccion-direccion",
+
+  "Revisión del Consejo de Posgrado": "/proceso/revision-consejo",
+  "Corrección solicitada por el Consejo de Posgrado": "/proceso/correccion-consejo",
+
+  "Revisión del Consejo de Facultad": "/proceso/revision-facultad",
+  "Corrección solicitada por el Consejo de Facultad": "/proceso/correccion-facultad",
+
+  "Revisión de la Dirección General de Posgrado": "/proceso/revision-general",
+  "Corrección solicitada por la Dirección General": "/proceso/correccion-general",
+
+  "Revisión del Vicerrectorado Académico": "/proceso/revision-vicerrectorado",
+  "Corrección solicitada por el Vicerrectorado": "/proceso/correccion-vicerrectorado",
+
+  "Revisión del Consejo de Vicerrectorado": "/proceso/revision-consejo-vicerrectorado",
+  "Corrección solicitada por el Consejo de Vicerrectorado": "/proceso/correccion-consejo-vicerrectorado",
+
+  "Revisión HCU": "/proceso/revision-HCU",
+  "Corrección HCU": "/proceso/correccion-HCU",
+
+  "Revisión CES": "/proceso/revision-CES",
+  "Corrección CES": "/proceso/correccion-CES",
+
+  "resumen": "/proceso/resumen",
+
+
 };
-export const MAP_DOCUMENTO_RUTAS = {
-    "formulario_ces": "DocumentoCES",
-    "anexo_convenios": "Convenios",
-    "anexo_bibliografico": "bibliografico",
-    "anexo_peritaje": "Peritaje",
-    "anexos": "Anexos",
-};
+
 
 export const PASO_NOMBRE = {
     REGISTRO_PROYECTO: "registro_propuesta",

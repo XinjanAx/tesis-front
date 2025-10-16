@@ -10,7 +10,7 @@
         >
           <p>{{ datosVista.observacion }}</p>
         </div>
-        <p>Carpeta de la documentación revisada:</p>
+        <p class="block font-light">Carpeta de la documentación revisada:</p>
         <span
           class="mb-6 font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
           @click="abrirUrl(carptaDocumentoURL)"
@@ -18,7 +18,7 @@
           • Documentos revisados
         </span>
     </div>
-
+    <descargar-guias :n="1" />
     <div v-if="editable">
       <div class="mb-8">
         <InstruccionesGenerales />
@@ -94,6 +94,7 @@ import {
 import { obtenerProcesoDisenio } from '@/modules/disenio/helpers/DisenioCliente';
 import { useAuthStore } from '@/stores/authStore';
 import { actualizarPaso, buscarPaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
+import DescargarGuias from './DescargarGuias.vue';
 
 const pasoStore = usePasoProcesoStore();
 const ProsesoStore = await obtenerProcesoDisenio(pasoStore.getProcesoId());
@@ -106,6 +107,7 @@ export default {
     BarraProgreso,
     InstruccionesGenerales,
     DescargarFormularios,
+    DescargarGuias,
   },
   data() {
     return {

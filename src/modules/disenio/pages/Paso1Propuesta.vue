@@ -34,7 +34,7 @@ import InstruccionesGenerales from '@/modules/disenio/components/InstruccionesGe
 import DescargarFormularios from '@/modules/disenio/components/DescargarForm.vue';
 import { useAuthStore } from "@/stores/authStore";
 import { formatFecha } from '@/utils/dateUtils.js';
-import PropProponente from '../components/PropProponente.vue';
+import PropProponente from '../components/Propuesta.vue';
 import PropOtros from '../components/VistaOtros.vue';
 
 const pasoStore = usePasoProcesoStore();
@@ -50,11 +50,12 @@ export default {
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 1,
-      datosVistaPropuesta: {
+      n: 4
+      ,
+      datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Registro de documentación',
+        nombrePaso: 'Desarrollar programa y anexos',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,
@@ -63,9 +64,9 @@ export default {
     };
   },
   mounted() {
-    this.datosVistaPropuesta.responsable = pasoStore.paso.rol.charAt(0).toUpperCase() + pasoStore.paso.rol.slice(1);
-    this.datosVistaPropuesta.fechaInicio = pasoStore.paso.fechaInicio;
-    this.datosVistaPropuesta.persona =
+    this.datosVistaDoc.responsable = pasoStore.paso.rol.charAt(0).toUpperCase() + pasoStore.paso.rol.slice(1);
+    this.datosVistaDoc.fechaInicio = pasoStore.paso.fechaInicio;
+    this.datosVistaDoc.persona =
       pasoStore.getNombreResponsable().charAt(0).toUpperCase() + pasoStore.getNombreResponsable().slice(1) + ' ' +
       pasoStore.getApellidoResponsable().charAt(0).toUpperCase() + pasoStore.getApellidoResponsable().slice(1);  
     this.esResponsablePaso(pasoStore.getResponsableIdPaso());
