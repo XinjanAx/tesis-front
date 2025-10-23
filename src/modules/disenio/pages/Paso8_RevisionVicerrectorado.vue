@@ -1,5 +1,5 @@
 <template>
-    <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
+  <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
       <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Proceso de Diseño</h1>
 
       <div class="overflow-hidden relative mb-8">
@@ -7,13 +7,12 @@
       </div>
       <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p>Responsable (Preguntar): {{ datosVistaDoc.responsable }}</p>
-        <p>Nombre: {{ datosVistaDoc.persona }}</p>
+        <p>Responsable: Dep. Vicerrectorado Académico</p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 
       <div v-if="showEsResponsablePaso">
-        <Correccion/>
+        <Revision/>
       </div>
       <div v-else>
         <VistaOtros/>
@@ -31,7 +30,7 @@ import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
 import VistaOtros from '../components/VistaOtros.vue';
-import Correccion from '../components/Correccion.vue';
+import Revision from '../components/Revision.vue';
 
 const pasoStore = usePasoProcesoStore();
 
@@ -40,17 +39,17 @@ export default {
     BarraProgreso,
     TablaSeguimientoPaso,
     VistaOtros,
-    Correccion
+    Revision
   },
 
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 9,
+      n: 8,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Corrección de revisión de dirección general de posgrados',
+        nombrePaso: 'Revisión del Consejo de vicerrectorado académico',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,
@@ -79,6 +78,7 @@ export default {
   },
   methods: {
     formatFecha,
+     // Acceso al store de autenticación para validar roles
     validarRol(rol) {
       return this.authStore.tieneRol(rol);
     },

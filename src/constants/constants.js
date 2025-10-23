@@ -18,46 +18,48 @@ export const ESTADOS_PASO = {
 };
 
 export const MAP_PASOS_RUTAS = {
+  // Paso 1
   "Presentar perfil y cronograma": "/proceso/presentacion-perfil-cronograma",
 
+  // Paso 2
   "Evaluación del perfil y cronograma": "/proceso/evaluacion-perfil-cronograma",
   "Corrección del perfil/cronograma": "/proceso/correccion-perfil",
-  
-  "Asesoría de la Unidad de Posgrado": "/proceso/asesoria-unidad-posgrado",
 
+  // Paso 3
   "Desarrollar programa y anexos": "/proceso/desarrollo-programa-anexos",
 
+  // Paso 4
   "Revisión de documentación": "/proceso/revision-documentacion",
-  "Corrección solicitada por Secretaría": "/proceso/correccion-secretaria",
+  "Corrección de documentación": "/proceso/correccion-documentacion",
 
-  "Revisión de Dirección de Posgrado": "/proceso/revision-direccion",
-  "Corrección solicitada por Dirección de Posgrado": "/proceso/correccion-direccion",
+  // Paso 5
+  "Revisión de Decanato de Facultad": "/proceso/revision-decanato",
+  "Corrección solicitada por el Decanato de Facultad": "/proceso/correccion-decanato",
 
-  "Revisión del Consejo de Posgrado": "/proceso/revision-consejo",
-  "Corrección solicitada por el Consejo de Posgrado": "/proceso/correccion-consejo",
+  // Paso 6
+  "Revisión del Consejo Directivo de Facultad": "/proceso/revision-consejo",
+  "Corrección solicitada por el Consejo de Facultad": "/proceso/correccion-consejo",
 
-  "Revisión del Consejo de Facultad": "/proceso/revision-facultad",
-  "Corrección solicitada por el Consejo de Facultad": "/proceso/correccion-facultad",
+  // Paso 7
+  "Participación de la Unidad de Posgrado": "/proceso/revision-unidad-posgrado",
+  "Corrección solicitada por la Unidad de Posgrado": "/proceso/correccion-unidad-posgrado",
 
-  "Revisión de la Dirección General de Posgrado": "/proceso/revision-general",
-  "Corrección solicitada por la Dirección General": "/proceso/correccion-general",
-
+  // Paso 8
   "Revisión del Vicerrectorado Académico": "/proceso/revision-vicerrectorado",
   "Corrección solicitada por el Vicerrectorado": "/proceso/correccion-vicerrectorado",
 
-  "Revisión del Consejo de Vicerrectorado": "/proceso/revision-consejo-vicerrectorado",
-  "Corrección solicitada por el Consejo de Vicerrectorado": "/proceso/correccion-consejo-vicerrectorado",
+  // Paso 9
+  "Revisión HCU": "/proceso/revision-hcu",
+  "Corrección HCU": "/proceso/correccion-hcu",
 
-  "Revisión HCU": "/proceso/revision-HCU",
-  "Corrección HCU": "/proceso/correccion-HCU",
+  // Paso 10
+  "Revisión CES": "/proceso/revision-ces",
+  "Corrección CES": "/proceso/correccion-ces",
 
-  "Revisión CES": "/proceso/revision-CES",
-  "Corrección CES": "/proceso/correccion-CES",
-
-  "resumen": "/proceso/resumen",
-
-
+  // Resumen final
+  "Resumen": "/proceso/resumen",
 };
+
 
 
 export const PASO_NOMBRE = {

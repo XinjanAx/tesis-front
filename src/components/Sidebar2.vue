@@ -67,7 +67,7 @@
                     </button>
                     <ul id="dropdown-procesos" class="hidden py-2 space-y-2">
                         <li v-if="hasAnyRole([ROLES.PROPONENTE])">
-                            <router-link :to="{ name: 'incripcion' }"
+                            <router-link :to="{ name: 'Inscripcion' }"
                                 class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-8 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700">
                                 Generar Proceso
                             </router-link>

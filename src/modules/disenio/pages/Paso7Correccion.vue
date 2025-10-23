@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
+    <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
       <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Proceso de Diseño</h1>
 
       <div class="overflow-hidden relative mb-8">
@@ -13,7 +13,7 @@
       </div>
 
       <div v-if="showEsResponsablePaso">
-        <Revision/>
+        <Correccion/>
       </div>
       <div v-else>
         <VistaOtros/>
@@ -31,7 +31,7 @@ import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
 import VistaOtros from '../components/VistaOtros.vue';
-import Revision from '../components/Revision.vue';
+import Correccion from '../components/Correccion.vue';
 
 const pasoStore = usePasoProcesoStore();
 
@@ -40,17 +40,17 @@ export default {
     BarraProgreso,
     TablaSeguimientoPaso,
     VistaOtros,
-    Revision
+    Correccion
   },
 
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 6,
+      n: 7,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Revisión de Dirección de Posgrado',
+        nombrePaso: 'Corrección de revisión de la Unidad de Posgrado',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,
@@ -79,7 +79,6 @@ export default {
   },
   methods: {
     formatFecha,
-     // Acceso al store de autenticación para validar roles
     validarRol(rol) {
       return this.authStore.tieneRol(rol);
     },

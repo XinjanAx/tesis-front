@@ -70,19 +70,16 @@ export default {
   computed: {
     steps() {
       return [
-        'Presentar perfil y cronograma',
-        'Evaluación del perfil y cronograma',
-        'Asesoría de la Unidad de Posgrado',
-        'Desarrollar programa y anexos',
-        'Revisión del programa',
-        'Revisión de Dirección de Posgrado',
-        'Revisión del Consejo de Posgrado',
-        'Revisión del Consejo de Facultad',
-        'Revisión de la Dirección General de Posgrado',
-        'Revisión del Vicerrectorado Académico',
-        'Revisión del Consejo de Vicerrectorado',
-        'Revisión HCU',
-        'Revisión CES',
+        'Perfil y Cronograma',              
+        'Evaluación del Perfil',            
+        'Desarrollo Programa y Anexos',               
+        'Revisión del Programa',            
+        'Decanato de Facultad',             
+        'Consejo de Facultad',             
+        'Unidad de Posgrado',               
+        'Vicerrectorado Académico',        
+        'HCU',                            
+        'CES'                             
       ];
     },
     currentStepIndex() {

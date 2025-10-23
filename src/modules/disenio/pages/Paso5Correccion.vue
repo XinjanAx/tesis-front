@@ -7,7 +7,7 @@
       </div>
       <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p>Responsable (Preguntar): {{ datosVistaDoc.responsable }}</p>
+        <p>Responsable: {{ datosVistaDoc.responsable }}</p>
         <p>Nombre: {{ datosVistaDoc.persona }}</p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
@@ -46,11 +46,11 @@ export default {
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 10,
+      n: 5,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Corrección de revisión del Vicerrectorado académico',
+        nombrePaso: 'Corrección de revisión del Consejo directivo de facultad',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

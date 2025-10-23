@@ -7,13 +7,12 @@
       </div>
       <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p>Responsable (Preguntar): {{ datosVistaDoc.responsable }}</p>
-        <p>Nombre: {{ datosVistaDoc.persona }}</p>
+        <p>Responsable: Unidad de Posgrado</p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 
       <div v-if="showEsResponsablePaso">
-        <AprovacionSup/>
+        <Revision/>
       </div>
       <div v-else>
         <VistaOtros/>
@@ -31,7 +30,7 @@ import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
 import VistaOtros from '../components/VistaOtros.vue';
-import AprovacionSup from '../components/Revision.vue';
+import Revision from '../components/Revision.vue';
 
 const pasoStore = usePasoProcesoStore();
 
@@ -40,17 +39,17 @@ export default {
     BarraProgreso,
     TablaSeguimientoPaso,
     VistaOtros,
-    AprovacionSup
+    Revision
   },
 
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 12,
+      n: 7,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Revisión del Honorable consejo universitario (HCU)',
+        nombrePaso: 'Revisión de la Unidad de Posgrado',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

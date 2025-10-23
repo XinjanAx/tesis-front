@@ -46,11 +46,11 @@ export default {
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 6,
+      n: 9,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Corrección de revisión de Dirección de posgrado',
+        nombrePaso: 'Corrección de revisión del Consejo de vicerrectorado académico',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

@@ -1,62 +1,65 @@
 <template>
-    <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
+  <section class="mb-10">
+    <div class="max-w-full mx-auto rounded-lg shadow-md text-gray-900 dark:text-white p-10 dark:bg-gray-800 dark:border-gray-700">
+      <!-- Encabezado -->
       <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Proceso de Diseño</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />
       </div>
+
       <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p>Responsable (Preguntar): {{ datosVistaDoc.responsable }}</p>
+        <p>Responsable: {{ datosVistaDoc.responsable }}</p>
         <p>Nombre: {{ datosVistaDoc.persona }}</p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 
       <div v-if="showEsResponsablePaso">
-        <CorrccProponente/>
+        <PropProponente />
       </div>
       <div v-else>
-        <VistaOtros/>
+        <PropOtros />
       </div>
 
-  </div>
+
+    </div>
+  </section>
 </template>
 
 <script>
-import BarraProgreso from '../components/BarraProgreso.vue';
-
-import TablaSeguimientoPaso from '../components/TablaSeguimiento.vue';
-
-import { formatFecha } from '@/utils/dateUtils.js';
-import { useAuthStore } from "@/stores/authStore";
+import BarraProgreso from '@/modules/disenio/components/BarraProgreso.vue';
 import { usePasoProcesoStore } from '@/stores/pasoStore';
-import VistaOtros from '../components/VistaOtros.vue';
-import CorrccProponente from '../components/Correccion.vue';
+import InstruccionesGenerales from '@/modules/disenio/components/InstruccionesGenerales.vue';
+import DescargarFormularios from '@/modules/disenio/components/DescargarForm.vue';
+import { useAuthStore } from "@/stores/authStore";
+import { formatFecha } from '@/utils/dateUtils.js';
+import PropProponente from '../components/Propuesta.vue';
+import PropOtros from '../components/VistaOtros.vue';
 
 const pasoStore = usePasoProcesoStore();
 
 export default {
   components: {
     BarraProgreso,
-    TablaSeguimientoPaso,
-    VistaOtros,
-    CorrccProponente
+    InstruccionesGenerales,
+    DescargarFormularios,
+    PropProponente,
+    PropOtros,
   },
-
   data() {
     return {
       showEsResponsablePaso: false,
-      n: 5,
+      n: 3,
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Corrección de revisión de Secretaria',
+        nombrePaso: 'Desarrollar programa y anexos',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,
         code:'',
       },
-
     };
   },
   mounted() {
@@ -67,28 +70,17 @@ export default {
       pasoStore.getApellidoResponsable().charAt(0).toUpperCase() + pasoStore.getApellidoResponsable().slice(1);  
     this.esResponsablePaso(pasoStore.getResponsableIdPaso());
   },
-
-
   computed: {
-
     authStore() {
       return useAuthStore();
     },
 
-
   },
   methods: {
     formatFecha,
-     // Acceso al store de autenticación para validar roles
-    validarRol(rol) {
-      return this.authStore.tieneRol(rol);
-    },
-    validarRoles(roles) {
-      return this.authStore.tieneAlgunRol(roles);
-    },
     async esResponsablePaso(idResponsable) {
       this.showEsResponsablePaso = await this.authStore.validarResponsablePaso(idResponsable);
     },
-  },
+  }
 };
 </script>
