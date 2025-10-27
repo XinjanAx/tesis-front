@@ -160,7 +160,7 @@ const routes = [
       {
         path: 'proceso/revision-ces',
         name: 'RevisionCES',
-        component: () => import('../modules/disenio/pages/Paso10_AprovacionCES.vue'),
+        component: () => import('../modules/disenio/pages/Paso10_AprobacionCES.vue'),
         meta: { breadcrumb: 'Revisión del CES' },
       },
       {

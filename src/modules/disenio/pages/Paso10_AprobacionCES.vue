@@ -24,9 +24,7 @@
 
 <script>
 import BarraProgreso from '../components/BarraProgreso.vue';
-
 import TablaSeguimientoPaso from '../components/TablaSeguimiento.vue';
-
 import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
@@ -50,7 +48,7 @@ export default {
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Aprovación del CES',
+        nombrePaso: 'Aprobación del CES',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

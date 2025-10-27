@@ -416,11 +416,15 @@ export default {
             this.showConfirmationModal = false;
         },
 
-        selectRow(process) {          
+        selectRow(process) {
+            if (process.pasoActual) {  
             //guardo los datos del proceso General en store
             this.guardarProcesoStore(process);
             //tomas el idProceso de la fila de la tabla y en nombre del paso actual
             this.$emit('row-clicked', process.procesoId, process.pasoActual);
+            }else{
+                this.$router.push({ name: "Resumen" });
+            }
         },
         guardarProcesoStore(proceso) {
 

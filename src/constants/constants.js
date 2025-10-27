@@ -29,7 +29,7 @@ export const MAP_PASOS_RUTAS = {
   "Desarrollar programa y anexos": "/proceso/desarrollo-programa-anexos",
 
   // Paso 4
-  "Revisión de documentación": "/proceso/revision-documentacion",
+  "Revisión del programa": "/proceso/revision-documentacion",
   "Corrección de documentación": "/proceso/correccion-documentacion",
 
   // Paso 5
@@ -57,7 +57,7 @@ export const MAP_PASOS_RUTAS = {
   "Corrección CES": "/proceso/correccion-ces",
 
   // Resumen final
-  "Resumen": "/proceso/resumen",
+  '': "/proceso/resumen",
 };
 
 

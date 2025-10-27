@@ -60,13 +60,15 @@
     <!-- Mensaje de éxito + botón Volver -->
     <div v-if="exito" class="mt-6 p-4 bg-green-100 rounded-lg dark:bg-green-800">
       <p class="text-green-700 dark:text-green-200 mb-4">✔️ El enlace ha sido enviado correctamente.</p>
+    </div>
+    <div v-if="exito" class="mt-6 p-4">
       <button
         @click="volverADoc"
-        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-      >
-        Volver
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+        Procesos
       </button>
     </div>
+          
 
     <!-- Modal de confirmación -->
     <div
