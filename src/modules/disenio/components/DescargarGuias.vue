@@ -1,20 +1,15 @@
 <template>
-  <section class="mb-10">
+  <section>
     <div class="flex flex-col md:flex-row justify-between items-start gap-4">
 
       <!-- DESCARGAR FORMULARIOS -->
-      <div class="w-full md:w-1/2 font-bold mb-4">
+      <div class="w-full md:w-1/2 font-bold">
         <h2 class="block font-light text-gray-900 dark:text-white">Descargar Guías:</h2>
 
-        <div
-          v-for="(formulario, index) in formularios"
-          :key="index"
-          class="mb-4"
-        >
+        <div v-for="(formulario, index) in formularios" :key="index">
           <span
-            class="mb-6 font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
-            @click="abrirUrl(formulario.url)"
-          >
+            class="mb-4 font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
+            @click="abrirUrl(formulario.url)">
             • {{ formulario.nombre }}
           </span>
         </div>
@@ -48,7 +43,6 @@ export default {
           },
         ];
         break;
-        // borrar en caso de no ser necesario
       case 2:
         this.formularios = [
           {

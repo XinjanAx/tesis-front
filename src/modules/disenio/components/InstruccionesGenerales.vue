@@ -6,7 +6,7 @@
             <li class="text-sm">Revise que los archivos estén completos y legibles.</li>
             <li class="text-sm">Conceda permiso de acceso a la carpeta al correo: <strong>fing.consejo.posgrado@uce.edu.ec</strong></li>
             <li class="text-sm">Copie el enlace de la carpeta o documento.</li>
-            <li class="text-sm">Verifique que el enlace sea válido (solo se aceptan Drive o OneDrive).</li>
+            <li class="text-sm">Verifique que el enlace sea válido.</li>
             <li class="text-sm">Envíe el enlace desde el sistema, confirmando que la documentacion en la carpeta este completa.</li>
             <li class="text-sm">No modifique ni elimine la carpeta después de enviarla.</li>    
         </ul>

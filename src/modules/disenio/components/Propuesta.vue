@@ -40,7 +40,7 @@
         type="url"
         id="formulario-url"
         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
-        placeholder="https://drive.google.com/... o https://onedrive.live.com/..."
+        placeholder="https://ejemplo.com/..."
       />
       <p v-if="error" class="mt-1 text-red-500 text-sm">{{ error }}</p>
 
@@ -61,7 +61,7 @@
       <button
         @click="volverADoc"
         class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
-        Procesos
+        Ir a Procesos
       </button>
     </div>
 
@@ -70,7 +70,7 @@
       <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full shadow-xl">
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Confirmación de permisos</h3>
         <p class="text-sm text-gray-700 dark:text-gray-300 mb-4">
-          Antes de continuar, asegúrese de que el documento compartido en <strong>Google Drive</strong> o <strong>OneDrive</strong> tenga permisos de visualización otorgados al correo
+          Antes de continuar, asegúrese de que el documento compartido en tenga permisos de visualización otorgados al correo
           <strong>fing.consejo.posgrado@uce.edu.ec</strong>.
         </p>
         <div class="flex justify-end space-x-2">
@@ -140,11 +140,12 @@ export default {
     },
   },
   methods: {
-    esUrlValida(url) {
-      const regexDrive = /^(https?:\/\/)?(www\.)?(drive\.google\.com|docs\.google\.com)\/.+/;
-      const regexOneDrive = /^(https?:\/\/)?(www\.)?(onedrive\.live|1drv\.ms|.*\.sharepoint\.com)\/.+/;
-      return regexDrive.test(url) || regexOneDrive.test(url);
+    esUrlValida(link) {
+      // Expresión regular para validar cualquier URL
+      const regexUrlGeneral = /^(https?:\/\/)([\w-]+(\.[\w-]+)+)([\/?].*)?$/i;
+      return regexUrlGeneral.test(link);
     },
+
     confirmarPermisos() {
       this.error = '';
       const faltantes = this.requisitos.filter(r => !r.checked);
@@ -153,7 +154,7 @@ export default {
         return;
       }
       if (!this.url || !this.esUrlValida(this.url)) {
-        this.error = 'Ingrese un enlace válido de Google Drive o OneDrive.';
+        this.error = 'Ingrese un enlace válido.';
         return;
       }
       this.mostrarConfirmacion = true;

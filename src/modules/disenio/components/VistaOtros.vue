@@ -5,10 +5,14 @@
                 :correo="correoResponsable"
                 :telefono="telefResponsable" />
         </div>
-        <div>
+        <div class="mb-4">
             <TablaSeguimientoProceso :logsProceso="logsProcesados" />
         </div>
-
+        <button
+            @click="volverADoc"
+            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+            Atrás
+      </button>
     </div> 
 </template>
 
@@ -42,5 +46,10 @@ export default {
           return this.logsProceso;
         }
     },
+    methods:{
+        volverADoc() {
+      this.$router.push({ name: 'Procesos' });
+        },
+    }
 }
 </script>
