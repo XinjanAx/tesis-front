@@ -14,7 +14,7 @@
 
       <!-- Mostrar solo si hay una URL válida -->
       <div v-if="carptaDocumentoURL && esUrlValida(carptaDocumentoURL)">
-        <p class="block font-light">Carpeta de la documentación revisada:</p>
+        <p class="block font-medium">Carpeta de la documentación revisada:</p>
         <span
           class="mb-6 font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
           @click="abrirUrl(carptaDocumentoURL)"
@@ -57,29 +57,6 @@
       >
         {{ loading ? 'Enviando…' : 'Enviar' }}
       </button>
-    </div>
-
-    <!-- Vista solo lectura -->
-    <div v-else-if="tieneRolSecretariaODirector">
-      <div class="mb-8 p-4 bg-blue-100 rounded-lg dark:bg-blue-900">
-        <h3 class="text-lg font-semibold text-blue-800 dark:text-white mb-2">
-          Documentación enviada por el responsable
-        </h3>
-        <p class="text-sm text-gray-700 dark:text-gray-300">
-          Esta sección muestra un resumen del estado actual de la documentación ingresada por el proponente.  
-          Puede revisar la información pero no realizar modificaciones.
-        </p>
-        <p class="mt-4 text-sm dark:text-white">
-          <strong>Enlace registrado:</strong><br />
-          <a
-            :href="url"
-            target="_blank"
-            class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-          >
-            {{ url }}
-          </a>
-        </p>
-      </div>
     </div>
 
     <!-- Modal de confirmación -->
@@ -144,7 +121,7 @@ import {
 import { obtenerProcesoDisenio } from '@/modules/disenio/helpers/DisenioCliente';
 import { useAuthStore } from '@/stores/authStore';
 import { actualizarPaso, buscarPaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
-import DescargarGuias from './DescargarGuias.vue';
+import DescargarForm from './DescargarForm.vue';
 
 const pasoStore = usePasoProcesoStore();
 const ProsesoStore = await obtenerProcesoDisenio(pasoStore.getProcesoId());
@@ -157,7 +134,7 @@ export default {
     BarraProgreso,
     InstruccionesGenerales,
     DescargarFormularios,
-    DescargarGuias,
+    DescargarGuias: DescargarForm,
   },
   data() {
     return {

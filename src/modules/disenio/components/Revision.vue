@@ -140,7 +140,6 @@
     </button>
   </section>
 </template>
-
 <script>
 import { usePasoProcesoStore } from '@/stores/pasoStore';
 import { useProcesoStore } from '@/stores/procesoStore';
@@ -202,6 +201,7 @@ export default {
       }
     };
   },
+
   async mounted() {
     this.datosVista.responsable = pasoStore.paso.rol.charAt(0).toUpperCase() + pasoStore.paso.rol.slice(1);
     this.datosVista.fechaInicio = pasoStore.paso.fechaInicio;
@@ -219,11 +219,9 @@ export default {
       this.$router.push({ name: 'Procesos' });
       return;
     }
-
-    let Doc = await obtenerUrlDocumentoPaso(pasoStore.getPasoId() - 1);
-    if (!Doc) Doc = await obtenerUrlDocumentoPaso(pasoStore.getPasoId() - 2);
-    this.carptaDocumentoURL = Doc?.url || '';
+    this.carptaDocumentoURL = await this.UrlPasoAnterior();
   },
+
   computed: {
     authStore() {
       return useAuthStore();
@@ -232,7 +230,27 @@ export default {
       return this.$route?.name === 'RevisionDocumentacion';
     }
   },
+
   methods: {
+    async UrlPasoAnterior() {
+      const pasoIdActual = pasoStore.getPasoId();
+      let Doc = null;
+    
+      try {
+        Doc = await obtenerUrlDocumentoPaso(pasoIdActual - 1);
+      
+        if (!Doc) {
+          Doc = await obtenerUrlDocumentoPaso(pasoIdActual - 2);
+        }
+      
+        return Doc?.url || '';
+      } catch (e) {
+        console.warn('Error obteniendo URL del paso anterior:', e);
+        return '';
+      }
+    },
+
+
     validarAprobacion(aprb) {
       this.error = '';
 
@@ -297,24 +315,18 @@ export default {
           code: disenio.code
         };
 
-        // ✅ Si aprueba: siempre usa la del paso anterior
         if (this.aprobado) {
           documento.url = this.carptaDocumentoURL;
-
           const existe = await exiteUrlDocumento(documento.pasoId, documento.nombre);
           if (existe) await actualizarUrlDocumentoPaso(documento);
           else await insertarCarpetaDocumento(documento);
-
           this.pasoActualApr.observacion = this.observacionPag || '';
-          await actualizarPaso(documento.pasoId, this.pasoActualApr);
 
-          const offsetAprobado = this.isRevisionPrograma ? 3 : 2;
-          await actualizarPaso(documento.pasoId + offsetAprobado, this.pasoSiguienteApr);
-        } 
-        // ❌ Si rechaza: guarda nueva si hay, si no guarda vacía
-        else {
+          await actualizarPaso(documento.pasoId, this.pasoActualApr);   
+          if (this.$route?.name !== 'RevisionCES') await actualizarPaso(documento.pasoId + 2, this.pasoSiguienteApr);     
+        
+        } else {
           documento.url = this.url?.trim() || '';
-
           const existe = await exiteUrlDocumento(documento.pasoId, documento.nombre);
           if (existe) await actualizarUrlDocumentoPaso(documento);
           else await insertarCarpetaDocumento(documento);

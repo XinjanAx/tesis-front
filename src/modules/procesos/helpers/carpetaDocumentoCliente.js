@@ -13,8 +13,6 @@ export async function insertarCarpetaDocumento(documento) {
 }
 
 export async function obtenerUrlDocumentoPaso(idPaso) {
-    console.log('id del paso-----------------------', idPaso);
-
     try {
         const response = await apiClient.get(`/carpeta-documento/paso/${idPaso}`);
         console.log('URL response:', response);
@@ -30,7 +28,7 @@ export async function actualizarUrlDocumentoPaso(documento) {
     const pasoId = documento.pasoId;
     console.log('\n----------id actualizar documento',pasoId);
     
-    const nombre = encodeURIComponent(documento.nombre); // importante para espacios u otros caracteres
+    const nombre = encodeURIComponent(documento.nombre);
     const response = await apiClient.put(
       `/carpeta-documento/paso/${pasoId}/nombre/${nombre}`,
       documento

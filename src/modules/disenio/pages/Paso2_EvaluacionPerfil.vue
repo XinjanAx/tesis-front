@@ -23,9 +23,6 @@
 
 <script>
 import BarraProgreso from '../components/BarraProgreso.vue';
-
-import TablaSeguimientoPaso from '../components/TablaSeguimiento.vue';
-
 import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
@@ -37,7 +34,6 @@ const pasoStore = usePasoProcesoStore();
 export default {
   components: {
     BarraProgreso,
-    TablaSeguimientoPaso,
     VistaOtros,
     RevSecretaria
   },

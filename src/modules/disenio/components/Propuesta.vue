@@ -1,10 +1,8 @@
 <template>
   <section class="mb-10">
-    <div class="mb-8">
-      <DescargarFormularios />
-    </div>
 
-    <!-- Formulario editable para el responsable -->
+    <DescargarFormularios />
+    
     <div v-if="editable">
       <div class="flex flex-col md:flex-row gap-12 md:gap-20">
         <div class="mb-6 w-full md:w-1/2">
@@ -20,12 +18,6 @@
             </li>
           </ul>
         </div>
-        <!-- 
-        <div class="mb-4 w-full md:w-1/2">
-          <span>NOTA:</span>
-          <p>Por favor, adjunte todos los documentos que considere relevantes.</p>
-        </div>
-        -->
       </div>
 
       <div class="mb-8">
@@ -68,10 +60,10 @@
     <!-- Modal de confirmación -->
     <div v-if="mostrarConfirmacion" class="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
       <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full shadow-xl">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Confirmación de permisos</h3>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Aviso</h3>
         <p class="text-sm text-gray-700 dark:text-gray-300 mb-4">
-          Antes de continuar, asegúrese de que el documento compartido en tenga permisos de visualización otorgados al correo
-          <strong>fing.consejo.posgrado@uce.edu.ec</strong>.
+          Antes de continuar, asegúrese de que el documento compartido tenga permisos de visualización y 
+          descarga otorgados al correo: <strong>fing.consejo.posgrado@uce.edu.ec</strong>.
         </p>
         <div class="flex justify-end space-x-2">
           <button @click="cancelarEnvio" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded dark:bg-gray-700 dark:text-white">

@@ -24,21 +24,17 @@
 
 <script>
 import BarraProgreso from '../components/BarraProgreso.vue';
-
-import TablaSeguimientoPaso from '../components/TablaSeguimiento.vue';
-
 import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
 import VistaOtros from '../components/VistaOtros.vue';
-import CorrccProponente from '../components/Correccion.vue';
+import CorrccProponente from '../components/CorreccionPerfil.vue';
 
 const pasoStore = usePasoProcesoStore();
 
 export default {
   components: {
     BarraProgreso,
-    TablaSeguimientoPaso,
     VistaOtros,
     CorrccProponente
   },

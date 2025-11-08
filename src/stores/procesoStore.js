@@ -5,6 +5,7 @@ export const useProcesoStore = defineStore('proceso', {
         procesoGeneral: {
             tipoProceso: '',
             requirienteId: '',
+            procesoId: null,
             fechaInicio: null,
             fechaFin: null,
             finalizado: false,
@@ -12,12 +13,8 @@ export const useProcesoStore = defineStore('proceso', {
 
         pasosProceso: null,
 
-
-
-
     }),
     actions: {
-
         async getProcesoPasosCompleto(processId) {
             try {
                 const ProcesoPasosCompleto = await apiClient.get(`/proceso/${processId}/pasos`);
@@ -29,6 +26,9 @@ export const useProcesoStore = defineStore('proceso', {
         },
         setTipoProceso(tipo) {
             this.procesoGeneral.tipoProceso = tipo;
+        },        
+        setProcesoId(id) {
+            this.procesoGeneral.procesoId = id;
         },
         setRequirienteId(id) {
             this.procesoGeneral.requirienteId = id;
@@ -41,6 +41,9 @@ export const useProcesoStore = defineStore('proceso', {
         },
         setFinalizado(status) {
             this.procesoGeneral.finalizado = status;
+        },
+        getProcesoId() {
+            return this.procesoGeneral.procesoId;
         },
         getRequirienteId() {
             return this.procesoGeneral.requirienteId;

@@ -232,7 +232,7 @@
 <script>
 import { FwbCheckbox, FwbModal, FwbButton } from 'flowbite-vue'
 import { ROLES } from '@/constants/constants';
-import Modal from '@/modules/titulacion/components/Modal.vue';
+import Modal from '@/modules/disenio/components/Modal.vue';
 import { FwbToast } from 'flowbite-vue'
 import DataTable2 from '../components/DataTable2.vue';
 import { useAuthStore } from '@/stores/authStore'

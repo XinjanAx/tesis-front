@@ -68,7 +68,7 @@
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Aviso</h3>
         <p class="text-sm text-gray-700 dark:text-gray-300 mb-4">
           Antes de continuar, asegúrese de que el documento compartido tenga permisos de visualización y 
-          descarga otorgados al correo <strong>fing.consejo.posgrado@uce.edu.ec</strong>.
+          descarga otorgados al correo: <strong>fing.consejo.posgrado@uce.edu.ec</strong>.
         </p>
         <div class="flex justify-end space-x-2">
           <button @click="cancelarEnvio" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded dark:bg-gray-700 dark:text-white">

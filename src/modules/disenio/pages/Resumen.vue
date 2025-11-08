@@ -10,10 +10,11 @@
 <script>
 import TablaSeguimientoProceso from '@/modules/procesos/components/TablaSeguimientoLogs.vue'
 import InformacionResponsable from '@/modules/procesos/components/InformacionResponsable.vue';
-import { usePasoProcesoStore } from '@/stores/pasoStore';
+import { useProcesoStore } from '@/stores/procesoStore';
 import { obtenerLogFiltrado } from '@/modules/procesos/helpers/logsProcesoCliente'
 
-const pasoStore = usePasoProcesoStore();
+const procesoStore = useProcesoStore();
+
 
 
 export default {
@@ -31,7 +32,7 @@ export default {
     async created(){
 ;
         
-        this.logsProceso = await obtenerLogFiltrado(pasoStore.getProcesoId());
+        this.logsProceso = await obtenerLogFiltrado(procesoStore.getProcesoId());
     },
     computed: {
         logsProcesados() {

@@ -1,5 +1,5 @@
 <template>
-  <section class="mb-10">
+  <section>
     <div class="flex flex-col md:flex-row justify-between items-start gap-4">
 
       <!-- DESCARGAR FORMULARIOS -->
@@ -24,11 +24,7 @@
       <div class="w-full md:w-1/2 font-bold mb-4">
         <label class="block mb-4 text-center text-sm font-medium text-gray-900 dark:text-white">Guías:</label>
 
-        <div
-          v-for="(guia, index) in guias"
-          :key="index"
-          class="mb-4"
-        >
+        <div v-for="(guia, index) in guias" :key="index" class="mb-2">
           <span
             class="text-gray-500 dark:text-gray-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm cursor-pointer break-words"
             @click="abrirUrl(guia.url)"

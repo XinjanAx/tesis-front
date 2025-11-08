@@ -4,8 +4,8 @@
       <h1 class="text-4xl font-bold mb-6 text-gray-900 dark:text-white">Diseño de una nueva Maestría</h1>
 
       <div class="rounded-lg shadow-md p-6 dark:shadow-gray-900">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Inscripción</h2>
-
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Iniciar un nueva propuesta</h2>
+<!-- 
         <div
           class="flex items-center p-4 mb-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-100 dark:border-yellow-800"
           role="alert"
@@ -29,7 +29,7 @@
           </div>
         </div>
 
-        <!-- Tabla de participante -->
+        Tabla de participante -->
         <div class="mb-8 p-4 rounded-lg dark:bg-gray-800">
           <h3 class="text-lg font-semibold mb-2 dark:text-white">Proponente:</h3>
           <table class="min-w-full divide-y divide-gray-200 border rounded-lg overflow-hidden">
@@ -105,7 +105,7 @@
           @click="showConfirmationModal = true"
           class="w-full sm:w-auto px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
         >
-          Inscribirse
+          Iniciar
         </button>
       </div>
     </div>
