@@ -30,167 +30,288 @@
         @toggleMostrarInactivos="handleToggleMostrarInactivos" />
     </div>
 
+<!-- Add User Modal -->
+<fwb-modal v-if="showAddModal" size="lg" @close="showAddModal = false">
+  <template #header>
+    <h3 class="text-xl font-semibold dark:text-white">Añadir usuario</h3>
+  </template>
 
+  <template #body>
+    <form id="addUserForm" ref="addUserForm" @submit.prevent="validateForm">
+      <div class="grid grid-cols-6 gap-6">
+        <!-- Nombre -->
+        <div class="col-span-6 sm:col-span-3">
+          <label for="first_name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre</label>
+          <input
+            type="text"
+            id="first_name"
+            v-model="userSelected.nombre"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
+            title="Solo letras y espacios, mínimo 2 caracteres."
+            minlength="2"
+            maxlength="50"
+            required
+            placeholder="John"
+          />
+        </div>
 
-    <!-- Add User Modal -->
-    <fwb-modal v-if="showAddModal" size="lg" @close="showAddModal = false">
-      <template #header>
-        <h3 class="text-xl font-semibold dark:text-white">Añadir usuario</h3>
-      </template>
-      <template #body>
-        <form id="addUserForm" ref="addUserForm" @submit.prevent="validateForm">
-          <div class="grid grid-cols-6 gap-6">
-            <div class="col-span-6 sm:col-span-3">
-              <div>
-                <label for="first_name"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre</label>
-                <input type="text" id="first_name" v-model="userSelected.nombre"
-                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="Solo letras y espacios, mínimo 2 caracteres." minlength="2"
-                  maxlength="50" required placeholder="John" />
+        <!-- Apellido -->
+        <div class="col-span-6 sm:col-span-3">
+          <label for="last_name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido</label>
+          <input
+            type="text"
+            id="last_name"
+            v-model="userSelected.apellido"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
+            title="Solo letras y espacios, mínimo 2 caracteres."
+            minlength="2"
+            maxlength="50"
+            required
+            placeholder="Doe"
+          />
+        </div>
+
+        <!-- Correo -->
+        <div class="col-span-6">
+          <label for="correo" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Correo</label>
+          <input
+            type="email"
+            id="correo"
+            v-model="userSelected.correo"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="example@mail.com"
+            required
+            title="Ingresa un correo válido."
+          />
+        </div>
+
+        <!-- Roles (selección única) -->
+        <div class="col-span-6 sm:col-span-3">
+          <fieldset>
+            <label for="roles_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Rol</label>
+            <legend class="sr-only">Seleccionar Rol Único</legend>
+
+            <!-- Roles base -->
+            <div v-for="(role, index) in roles" :key="'base_' + index" class="flex items-center mb-3">
+              <input
+                type="radio"
+                :id="'role_' + index"
+                :value="role"
+                v-model="userSelected.roles[0]"
+                name="rolSeleccionado"
+                class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+              />
+              <label :for="'role_' + index" class="ml-2 text-sm text-gray-900 dark:text-gray-300">
+                {{ role }}
+              </label>
+            </div>
+
+            <!-- Roles de autoridades (solo para admin) -->
+            <div v-if="esAdministrador">
+              <div v-for="(role, index) in rolesAutoridades" :key="'admin_' + index" class="flex items-center mb-3">
+                <input
+                  type="radio"
+                  :id="'role_admin_' + index"
+                  :value="role"
+                  v-model="userSelected.roles[0]"
+                  name="rolSeleccionado"
+                  class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                />
+                <label :for="'role_admin_' + index" class="ml-2 text-sm text-gray-900 dark:text-gray-300">
+                  {{ role }}
+                </label>
               </div>
             </div>
-            <div class="col-span-6 sm:col-span-3">
-              <div>
-                <label for="last_name"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido</label>
-                <input type="text" id="last_name" v-model="userSelected.apellido"
-                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="Solo letras y espacios, mínimo 2 caracteres." minlength="2"
-                  maxlength="50" required placeholder="Doe" />
+          </fieldset>
+        </div>
+
+        <!-- Cédula y Teléfono -->
+        <div class="col-span-6 sm:col-span-3">
+          <label for="cedula" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cédula</label>
+          <input
+            type="text"
+            id="cedula"
+            v-model="userSelected.cedula"
+            class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            pattern="\d{10}"
+            title="Debe contener exactamente 10 dígitos."
+            required
+            placeholder="1234567890"
+          />
+
+          <label for="telefono_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Teléfono</label>
+          <input
+            type="text"
+            id="telefono_edit"
+            v-model="userSelected.telefono"
+            class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="1234567890"
+            required
+          />
+        </div>
+      </div>
+    </form>
+  </template>
+
+  <template #footer>
+    <FwbButton @click="validarDatosAddUser" color="default">Añadir Usuario</FwbButton>
+  </template>
+</fwb-modal>
+
+<!-- Edit User Modal -->
+<fwb-modal v-if="showEditModal" size="lg" @close="showEditModal = false">
+  <template #header>
+    <h3 class="text-xl font-semibold dark:text-white">Modificar usuario</h3>
+  </template>
+
+  <template #body>
+    <form @submit.prevent="updateUser">
+      <div class="grid grid-cols-6 gap-6">
+        <!-- Nombre -->
+        <div class="col-span-6 sm:col-span-3">
+          <label for="first_name_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre</label>
+          <input
+            type="text"
+            id="first_name_edit"
+            v-model="userSelected.nombre"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
+                   focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
+                   dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 
+                   dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="John"
+            required
+          />
+        </div>
+
+        <!-- Apellido -->
+        <div class="col-span-6 sm:col-span-3">
+          <label for="last_name_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido</label>
+          <input
+            type="text"
+            id="last_name_edit"
+            v-model="userSelected.apellido"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
+                   focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
+                   dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 
+                   dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Doe"
+            required
+          />
+        </div>
+
+        <!-- Correo -->
+        <div class="col-span-6">
+          <label for="email_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Correo</label>
+          <input
+            type="email"
+            id="email_edit"
+            v-model="userSelected.correo"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
+                   focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
+                   dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 
+                   dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="example@mail.com"
+            required
+          />
+        </div>
+
+        <!-- Roles (mismo sistema que modal de añadir) -->
+        <div class="col-span-6 sm:col-span-3">
+          <fieldset>
+            <label for="roles_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Rol</label>
+            <legend class="sr-only">Seleccionar Rol Único</legend>
+
+            <!-- Roles base -->
+            <div v-for="(role, index) in roles" :key="'base_edit_' + index" class="flex items-center mb-3">
+              <input
+                type="radio"
+                :id="'role_edit_' + index"
+                :value="role"
+                v-model="userSelected.roles[0]"
+                name="rolSeleccionadoEdit"
+                class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 
+                       focus:ring-blue-500 dark:focus:ring-blue-600 
+                       dark:ring-offset-gray-800 focus:ring-2 
+                       dark:bg-gray-700 dark:border-gray-600"
+              />
+              <label :for="'role_edit_' + index" class="ml-2 text-sm text-gray-900 dark:text-gray-300">
+                {{ role }}
+              </label>
+            </div>
+
+            <!-- Roles de autoridades (solo para admin) -->
+            <div v-if="esAdministrador">
+              <div v-for="(role, index) in rolesAutoridades" :key="'admin_edit_' + index" class="flex items-center mb-3">
+                <input
+                  type="radio"
+                  :id="'role_admin_edit_' + index"
+                  :value="role"
+                  v-model="userSelected.roles[0]"
+                  name="rolSeleccionadoEdit"
+                  class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 
+                         focus:ring-blue-500 dark:focus:ring-blue-600 
+                         dark:ring-offset-gray-800 focus:ring-2 
+                         dark:bg-gray-700 dark:border-gray-600"
+                />
+                <label :for="'role_admin_edit_' + index" class="ml-2 text-sm text-gray-900 dark:text-gray-300">
+                  {{ role }}
+                </label>
               </div>
             </div>
-            <div class="col-span-6">
-              <div>
-                <label for="correo" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Correo</label>
-                <input type="email" id="correo" v-model="userSelected.correo"
-                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  placeholder="example@mail.com" required title="Ingresa un correo válido." />
-              </div>
+          </fieldset>
+        </div>
+
+        <!-- Cédula -->
+        <div class="col-span-6 sm:col-span-3">
+          <label for="cedula_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cédula</label>
+          <input
+            type="text"
+            id="cedula_edit"
+            v-model="userSelected.cedula"
+            class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg 
+                   focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
+                   dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 
+                   dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            pattern="\d{10}"
+            title="Debe contener exactamente 10 dígitos."
+            required
+            placeholder="1234567890"
+          />
+
+          <!-- Teléfono -->
+          <label for="telefono_edit" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Teléfono</label>
+          <input
+            type="text"
+            id="telefono_edit"
+            v-model="userSelected.telefono"
+            class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg 
+                   focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
+                   dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 
+                   dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="0987654321"
+            required
+          />
+
+          <!-- Estado -->
+          <fieldset>
+            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Estado</label>
+            <div class="flex items-center mb-4">
+              <fwb-checkbox v-model="userSelected.activo" label="Activo" />
             </div>
-            <div class="col-span-6 sm:col-span-3">
-              <fieldset>
-                <label for="roles_edit"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Roles</label>
-                <legend class="sr-only">Select User Roles</legend>
-                <div v-for="(role, index) in roles" :key="index" class="flex items-center mb-4">
-                  <fwb-checkbox :label="role" :model-value="userSelected.roles.includes(role)"
-                    @update:model-value="toggleRole(role, $event)" :id="'role_edit_' + index" />
-                </div>
-                <div v-if="esAdministrador">
-                  <div v-for="(role, index) in rolesAutoridades" :key="index" class="flex items-center mb-4">
-                    <fwb-checkbox :label="role" :model-value="userSelected.roles.includes(role)"
-                      @update:model-value="toggleRole(role, $event)" :id="'role_edit_' + index" />
-                  </div>
-                </div>
+          </fieldset>
+        </div>
+      </div>
+    </form>
+  </template>
 
+  <template #footer>
+    <FwbButton @click="validarDatosUpdateUser" color="default">Guardar cambios</FwbButton>
+  </template>
+</fwb-modal>
 
-              </fieldset>
-            </div>
-            <div class="col-span-6 sm:col-span-3">
-              <div>
-                <label for="cedula" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cédula</label>
-                <input type="text" id="cedula" v-model="userSelected.cedula"
-                  class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  pattern="\d{10}" title="Debe contener exactamente 10 dígitos." required placeholder="1234567890" />
-
-                <label for="telefono_edit"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Telefono</label>
-                <input type="text" id="telefono_edit" v-model="userSelected.telefono"
-                  class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 placeholder-gray-400 dark:placeholder-gray-500 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  placeholder="1234567890" required />
-
-              </div>
-
-            </div>
-          </div>
-        </form>
-      </template>
-      <template #footer>
-
-        <FwbButton @click="validarDatosAddUser" color="default">Añadir Usuario</FwbButton>
-      </template>
-    </fwb-modal>
-
-
-    <!-- Edit User Modal -->
-    <fwb-modal v-if="showEditModal" size="lg" @close="showEditModal = false">
-      <template #header>
-        <h3 class="text-xl font-semibold dark:text-white">Modificar usuario</h3>
-      </template>
-      <template #body>
-        <form @submit.prevent="updateUser">
-          <div class="grid grid-cols-6 gap-6">
-            <div class="col-span-6 sm:col-span-3">
-              <div>
-                <label for="first_name_edit"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre</label>
-                <input type="text" id="first_name_edit" v-model="userSelected.nombre"
-                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  placeholder="John" required />
-              </div>
-            </div>
-            <div class="col-span-6 sm:col-span-3">
-              <div>
-                <label for="last_name_edit"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido</label>
-                <input type="text" id="last_name_edit" v-model="userSelected.apellido"
-                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  placeholder="Doe" required />
-              </div>
-            </div>
-            <div class="col-span-6">
-              <div>
-                <label for="email_edit"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Correo</label>
-                <input type="correo" id="email_edit" v-model="userSelected.correo"
-                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  placeholder="example@mail.com" required />
-              </div>
-            </div>
-            <div class="col-span-6 sm:col-span-3">
-              <fieldset>
-                <label for="roles_edit"
-                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Roles</label>
-                <legend class="sr-only">Select User Roles</legend>
-                <div v-for="(item, index) in roles" :key="index" class="flex items-center mb-4">
-                  <fwb-checkbox :label="item" :model-value="userSelected.roles.includes(item)"
-                    @update:model-value="toggleRole(item, $event)" :id="'role_edit_' + index" />
-                </div>
-              </fieldset>
-            </div>
-            <div class="col-span-6 sm:col-span-3">
-              <div class="col-span-6 sm:col-span-3">
-                <div>
-                  <label for="cedula"
-                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cédula</label>
-                  <input type="text" id="cedula" v-model="userSelected.cedula"
-                    class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    pattern="\d{10}" title="Debe contener exactamente 10 dígitos." required placeholder="1234567890" />
-
-                  <label for="telefono_edit"
-                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Telefono</label>
-                  <input type="text" id="telefono_edit" v-model="userSelected.telefono"
-                    class="bg-gray-50 border mb-6 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    placeholder="1234567890" required />
-
-                  <fieldset>
-                    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Estado</label>
-                    <div class="flex items-center mb-4">
-                      <fwb-checkbox v-model="userSelected.activo" label="Activo" />
-                    </div>
-                  </fieldset>
-                </div>
-              </div>
-            </div>
-          </div>
-        </form>
-      </template>
-
-      <template #footer>
-        <FwbButton @click="validarDatosUpdateUser" color="default">Guardar cambios</FwbButton>
-      </template>
-    </fwb-modal>
+    
     <!-- Delete User Modal  -->
     <fwb-modal v-if="showDeleteModal" size="md" @close="showDeleteModal = false">
       <template #body>

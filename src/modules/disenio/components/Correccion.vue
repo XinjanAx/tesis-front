@@ -124,10 +124,10 @@ import { actualizarPaso, buscarPaso } from '@/modules/procesos/helpers/pasosProc
 import DescargarForm from './DescargarForm.vue';
 
 const pasoStore = usePasoProcesoStore();
-const ProsesoStore = await obtenerProcesoDisenio(pasoStore.getProcesoId());
-const DocStore = await obtenerUrlDocumentoPaso(pasoStore.getPasoId() - 1);
-const pasoAnteriorStore = await buscarPaso(pasoStore.getPasoId() - 1);
-const pasoInicialStore = await buscarPaso(pasoStore.getPasoId() - 2);
+const ProsesoStore = obtenerProcesoDisenio(pasoStore.getProcesoId());
+const DocStore = obtenerUrlDocumentoPaso(pasoStore.getPasoId() - 1);
+const pasoAnteriorStore = buscarPaso(pasoStore.getPasoId() - 1);
+const pasoInicialStore = buscarPaso(pasoStore.getPasoId() - 2);
 
 export default {
   components: {

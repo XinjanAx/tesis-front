@@ -155,7 +155,7 @@ import {
 
 const pasoStore = usePasoProcesoStore();
 const procesoStore = useProcesoStore();
-const disenio = await obtenerProcesoDisenio(pasoStore.getProcesoId());
+const disenio = obtenerProcesoDisenio(pasoStore.getProcesoId());
 
 export default {
   data() {

@@ -87,7 +87,7 @@ import { usePasoProcesoStore } from '@/stores/pasoStore';
 import { actualizarPaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
 
 const pasoStore = usePasoProcesoStore();
-const disenio = await obtenerProcesoDisenio(pasoStore.getProcesoId());
+const disenio = obtenerProcesoDisenio(pasoStore.getProcesoId());
 
 export default {
   components: {

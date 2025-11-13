@@ -32,7 +32,7 @@
                     </router-link>
                 </li>
 
-                <li v-if="hasAnyRole([ROLES.SECRETARIA, ROLES.ADMINISTRADOR])">
+                <li v-if="hasAnyRole([ROLES.SECRETARIA, ROLES.DIRECTOR])">
                     <router-link :to="{
                         name: 'Procesos', query: $route.name === 'Procesos' ? { forceReload: Date.now() } : {} }" replace
                         class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
@@ -105,24 +105,19 @@ export default {
         initDrawers();
     },
     computed: {
-        //funcion para obtener y devolver los roles en una lista
         userRoles() {
             const authStore = useAuthStore();
             return authStore.user.roles || [];
         }
     },
     methods: {
-        //verifica en la lista si el usuario tiene el rol y lo devuelve
         hasRole(role) {
-            // Busca el rol con o sin prefijo ROLE_
             return this.userRoles.some(r =>
                 r === role ||
                 r === `ROLE_${role.toUpperCase()}` ||
                 r.toLowerCase() === role.toLowerCase()
             );
         },
-        //verifica si el usuario tiene alguno de los roles en la lista 
-        // (se usa cuando mas de un rol tiene acceso a la misma funcionalidad)
         hasAnyRole(roles) {
 
 

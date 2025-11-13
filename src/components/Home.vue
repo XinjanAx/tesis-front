@@ -18,7 +18,7 @@
               Realiza tu proceso de forma rápida y
               sencilla.
             </p>
-            <button @click="iniciarProceso"
+            <button v-if="!hasRole(ROLES.ADMINISTRADOR)" @click="iniciarProceso"
               class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-125 shadow-lg">
               Ir a procesos
             </button>
@@ -30,12 +30,36 @@
 </template>
 
 <script>
+import { useAuthStore } from '@/stores/authStore';
+import { ROLES } from '@/constants/constants'
+
 export default {
+  data() {
+    return {
+        ROLES
+    }
+  },
   name: 'Home',
+  computed: {
+      //funcion para obtener y devolver los roles en una lista
+      userRoles() {
+          const authStore = useAuthStore();
+          return authStore.user.roles || [];
+      }
+  },
   methods: {
     iniciarProceso() {
-      // Lógica para iniciar el proceso
       this.$router.push({ name: 'Procesos' });
+    },
+    hasRole(role) {
+      return this.userRoles.some(r =>
+          r === role ||
+          r === `ROLE_${role.toUpperCase()}` ||
+          r.toLowerCase() === role.toLowerCase()
+        );
+      },
+      hasAnyRole(roles) {
+          return roles.some(role => this.hasRole(role));
     }
   }
 }

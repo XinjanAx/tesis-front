@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import keycloakService from "@/services/keycloak";
 import { obtenerPersona } from "@/modules/users/helpers/personaCliente";
-
+import { ROLES } from '@/constants/constants'
 
 export const useAuthStore = defineStore('storeAuth', {
   state: () => ({
@@ -24,15 +24,14 @@ export const useAuthStore = defineStore('storeAuth', {
       this.user.roles = keycloak.tokenParsed.resource_access[process.env.VUE_APP_KEYCLOAK_SPRING_CLIENT_ID]?.roles || [];
       this.user.token = keycloak.token;
       this.isAuthenticated = keycloak.authenticated;
-      this.user.id = await obtenerPersona(keycloak.idTokenParsed.sub).then(response => response.id);
 
-
-      //Modificar: cambiar la llamada al clienteUsuario y usar el Id para traer los datos
-      // try {
-      //   this.user.id = await obtenerPersona(this.user.idKeycloak).then(response => response.id);
-      // } catch (error) {
-      //   console.error("Error al obtener el id de la persona:" + error);
-      // }
+       try {
+        if (!this.user.roles.includes(ROLES.ADMINISTRADOR)) {
+          this.user.id = await obtenerPersona(keycloak.idTokenParsed.sub).then(response => response.id);
+        }
+       } catch (error) {
+         console.error("Error al obtener el id de la persona:" + error);
+       }
 
 
       console.log("id keycloak: " + this.user.idKeycloak);
@@ -60,8 +59,6 @@ export const useAuthStore = defineStore('storeAuth', {
         console.error(error);
       }
     },
-
-    /** Metodos para manejar la autenticación de los responsables de cada paso*/
     async validarResponsablePaso(idResponsablePaso) {
 
       const { id } = await obtenerPersona(this.user.idKeycloak);
