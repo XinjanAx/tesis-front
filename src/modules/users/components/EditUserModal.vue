@@ -59,7 +59,7 @@
               >
                 <input
                   type="radio"
-                  v-model="localUser.roles[0]"
+                  v-model="rolSeleccionado"
                   :value="role"
                   name="rolEdit"
                   class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500"
@@ -76,7 +76,7 @@
                 >
                   <input
                     type="radio"
-                    v-model="localUser.roles[0]"
+                    v-model="rolSeleccionado"
                     :value="role"
                     name="rolEdit"
                     class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500"
@@ -137,18 +137,23 @@ export default {
   data() {
     return {
       localUser: JSON.parse(JSON.stringify(this.user)),
+      rolSeleccionado: this.user.roles?.[0] || null,
     };
   },
   watch: {
     user: {
       handler(newVal) {
         this.localUser = JSON.parse(JSON.stringify(newVal));
+        this.rolSeleccionado = newVal.roles?.[0] || null;
       },
       deep: true,
     },
   },
   methods: {
     submit() {
+      // Sincroniza el rol editado antes de enviar
+      this.localUser.roles = [this.rolSeleccionado];
+
       this.$emit("submit", this.localUser);
     },
   },

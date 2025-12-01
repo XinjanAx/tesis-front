@@ -29,7 +29,7 @@
       :rolesAutoridades="rolesAutoridades"
       :esAdministrador="esAdministrador"
       @close="showAddModal = false"
-      @submit="validarDatosAddUser"
+      @submit="validarDatosAddUser($event)"
     />
 
     <EditUserModal
@@ -39,7 +39,7 @@
       :rolesAutoridades="rolesAutoridades"
       :esAdministrador="esAdministrador"
       @close="showEditModal = false"
-      @submit="validarDatosUpdateUser"
+      @submit="validarDatosUpdateUser($event)"
     />
 
     <DeleteUserModal
@@ -83,6 +83,7 @@ import AddUserModal from "../components/AddUserModal.vue";
 import EditUserModal from "../components/EditUserModal.vue";
 import DeleteUserModal from "../components/DeleteUserModal.vue";
 import { useAuthStore } from "@/stores/authStore";
+
 import {
   insertarPersona,
   buscarTodosPersona,
@@ -98,6 +99,7 @@ export default {
     DeleteUserModal,
     FwbToast,
   },
+
   data() {
     return {
       users: [],
@@ -115,34 +117,31 @@ export default {
       userRoles: [],
     };
   },
+
   async created() {
     await this.loadUsers();
   },
+
   mounted() {
     const authStore = useAuthStore();
     this.esAdministrador = authStore.tieneRol(ROLES.ADMINISTRADOR);
     this.userRoles = authStore.user.roles || [];
   },
+
   methods: {
     async loadUsers() {
-      const authStore = useAuthStore();
-      const userRoles = authStore.user.roles || [];
-      const response = await buscarTodosPersona();
+      try {
+        const response = await buscarTodosPersona();
+        const filtrados = response.filter(user => {
+          return !(user.roles || []).includes(ROLES.ADMINISTRADOR);
+        });
 
-      let filtrados = response.filter((user) => {
-        const rolesUsuario = user.roles || [];
-        if (userRoles.includes(ROLES.SECRETARIA)) {
-          return rolesUsuario.includes(ROLES.PROPONENTE);
-        }
-        if (userRoles.includes(ROLES.ADMINISTRADOR)) {
-          return rolesUsuario.some((r) =>
-            [ROLES.PROPONENTE, ROLES.SECRETARIA, ROLES.DIRECTOR].includes(r)
-          );
-        }
-        return false;
-      });
-      this.users = filtrados.map((u) => ({ ...u, roles: [...u.roles] }));
+        this.users = filtrados.map(u => ({ ...u, roles: [...u.roles] }));
+      } catch (error) {
+        this.showWarning("Error al cargar usuarios");
+      }
     },
+
     openAddModal() {
       this.userSelected = {
         nombre: "",
@@ -155,39 +154,78 @@ export default {
       };
       this.showAddModal = true;
     },
+
     openEditModal(user) {
       this.userSelected = { ...user, roles: [...user.roles] };
       this.showEditModal = true;
     },
+
     openDeleteModal(user) {
       this.userSelected = { ...user };
       this.showDeleteModal = true;
     },
-    async addUser() {
-      await insertarPersona(this.userSelected);
-      await this.loadUsers();
-      this.showAddModal = false;
-      this.showSuccess("¡Usuario añadido con éxito!");
+
+    async addUser(usuarioNuevo) {
+      try {
+        const result = await insertarPersona(usuarioNuevo);
+
+        await this.loadUsers();
+        this.showAddModal = false;
+        this.showSuccess("¡Usuario añadido con éxito!");
+      } catch (error) {
+
+        if (error.response && error.response.data) {
+          this.showWarning(error.response.data); 
+          return;
+        }
+      
+        this.showWarning("Error al agregar usuario");
+      }
     },
-    async updateUser() {
-      await actualizarPersona(this.userSelected.id, this.userSelected);
-      await this.loadUsers();
-      this.showEditModal = false;
-      this.showSuccess("¡Usuario actualizado con éxito!");
+
+
+    async updateUser(usuarioEditado) {
+      try {
+        const result = await actualizarPersona(usuarioEditado.id, usuarioEditado);
+
+        if (!result || result.error) {
+          this.showWarning("No se pudo actualizar el usuario");
+          return;
+        }
+
+        await this.loadUsers();
+        this.showEditModal = false;
+        this.showSuccess("¡Usuario actualizado con éxito!");
+      } catch (error) {
+        this.showWarning("Error al actualizar usuario");
+      }
     },
+
     async deleteUser() {
-      if (await eliminarPersona(this.userSelected.idKeycloak)) {
+      try {
+        const ok = await eliminarPersona(this.userSelected.idKeycloak);
+
+        if (!ok) {
+          this.showWarning("El usuario no debe tener procesos activos");
+          return;
+        }
+
         await this.loadUsers();
         this.showDeleteModal = false;
         this.showDelete("¡Usuario eliminado con éxito!");
-      } else this.showWarning("El usuario no debe tener procesos activos");
+      } catch {
+        this.showWarning("Error al eliminar usuario");
+      }
     },
-    validarDatosAddUser() {
-      this.addUser();
+
+    validarDatosAddUser(usuarioNuevo) {
+      this.addUser(usuarioNuevo);
     },
-    validarDatosUpdateUser() {
-      this.updateUser();
+
+    validarDatosUpdateUser(usuarioEditado) {
+      this.updateUser(usuarioEditado);
     },
+
     showSuccess(msg) {
       this.toast("showSuccessToast", msg);
     },
@@ -197,11 +235,13 @@ export default {
     showDelete(msg) {
       this.toast("showDeleteToast", msg);
     },
+
     toast(type, msg) {
       this.messageToast = msg;
       this[type] = true;
       setTimeout(() => (this[type] = false), 3000);
     },
+
     async handleToggleMostrarInactivos() {
       await this.loadUsers();
     },

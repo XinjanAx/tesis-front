@@ -48,7 +48,7 @@
                 <!-- Cambiado items por sortedItems -->
                 <tr v-for="(item, index) in paginatedItems" :key="index"
                     class="bg-white border-b text-sm dark:bg-gray-800 dark:border-gray-700 border-gray-200">
-                    <td class="px-6 py-4">{{ item.apellido }} {{ item.nombre }}</td>
+                    <td class="px-6 py-4 uppercase">{{ item.apellido }} {{ item.nombre }}</td>
                     <td class="px-6 py-4">{{ item.cedula }}</td>
                     <td class="px-6 py-4">{{ item.correo }}</td>
                     <td class="px-6 py-4">

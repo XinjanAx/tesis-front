@@ -53,13 +53,24 @@ export async function obtenerMisProcesos(idPersona) {
 
 
 export async function insertarPersona(persona) {
-
   try {
-    const response = await apiClient.post('/persona', persona)
-    console.log('PERSONA INGRESADA RESPONSE ', response.data)
-    return response.data
+    // Convertir Proxy → Objeto JSON normal
+    const data = JSON.parse(JSON.stringify(persona));
+
+    const response = await apiClient.post(
+      "/persona",
+      data,
+      {
+        headers: { "Content-Type": "application/json" }
+      }
+    );
+
+    console.log("PERSONA INGRESADA RESPONSE ", response.data);
+    return response.data;
+
   } catch (error) {
-    console.error('Error al enviar los datos:', error)
+    console.error("Error al enviar los datos:", error);
+    throw error;
   }
 }
 
@@ -79,6 +90,9 @@ export async function actualizarPersona(idPersona, persona) {
 
   try {
     const response = await apiClient.put(`/persona/${idPersona}`, persona)
+
+    console.log("-----persona",persona);
+    
     console.log('PERSONA ACTUALIZADA RESPONSE ', response.data)
     return response.data
   } catch (error) {
