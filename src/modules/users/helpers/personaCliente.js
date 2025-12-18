@@ -85,18 +85,14 @@ export async function eliminarPersona(idKeycloakPersona) {
   }
 }
 
-
 export async function actualizarPersona(idPersona, persona) {
-
   try {
-    const response = await apiClient.put(`/persona/${idPersona}`, persona)
-
-    console.log("-----persona",persona);
-    
-    console.log('PERSONA ACTUALIZADA RESPONSE ', response.data)
-    return response.data
+    const response = await apiClient.put(`/persona/${idPersona}`, persona);
+    console.log('PERSONA ACTUALIZADA RESPONSE ', response.data);
+    return response.data;
   } catch (error) {
-    console.error('Error al enviar los datos:', error)
+    console.error('Error al enviar los datos:', error);
+    throw error;
   }
 }
 

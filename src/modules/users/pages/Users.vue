@@ -178,28 +178,27 @@ export default {
           this.showWarning(error.response.data); 
           return;
         }
-      
         this.showWarning("Error al agregar usuario");
       }
     },
 
 
-    async updateUser(usuarioEditado) {
-      try {
-        const result = await actualizarPersona(usuarioEditado.id, usuarioEditado);
-
-        if (!result || result.error) {
-          this.showWarning("No se pudo actualizar el usuario");
-          return;
-        }
-
-        await this.loadUsers();
-        this.showEditModal = false;
-        this.showSuccess("¡Usuario actualizado con éxito!");
-      } catch (error) {
-        this.showWarning("Error al actualizar usuario");
-      }
-    },
+async updateUser(usuarioEditado) {
+  try {
+    const result = await actualizarPersona(usuarioEditado.id, usuarioEditado);
+    
+    await this.loadUsers();
+    this.showEditModal = false;
+    this.showSuccess("¡Usuario actualizado con éxito!");
+    return result;
+  } catch (error) {
+    if (error.response && error.response.data) {
+      this.showWarning(error.response.data); 
+    } else {
+      this.showWarning("Error al actualizar usuario");
+    }
+  }
+},
 
     async deleteUser() {
       try {

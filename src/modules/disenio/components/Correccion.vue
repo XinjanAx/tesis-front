@@ -24,9 +24,8 @@
       </div>
     </div>
 
-    <descargar-guias :n="1" />
+    <DescargarFormularios v-if="formularios"/>
 
-    <!-- Sección editable -->
     <div v-if="editable">
       <div class="mb-6">
         <InstruccionesGenerales />
@@ -121,20 +120,17 @@ import {
 import { obtenerProcesoDisenio } from '@/modules/disenio/helpers/DisenioCliente';
 import { useAuthStore } from '@/stores/authStore';
 import { actualizarPaso, buscarPaso } from '@/modules/procesos/helpers/pasosProcesoCliente';
-import DescargarForm from './DescargarForm.vue';
 
 const pasoStore = usePasoProcesoStore();
-const ProsesoStore = obtenerProcesoDisenio(pasoStore.getProcesoId());
-const DocStore = obtenerUrlDocumentoPaso(pasoStore.getPasoId() - 1);
-const pasoAnteriorStore = buscarPaso(pasoStore.getPasoId() - 1);
-const pasoInicialStore = buscarPaso(pasoStore.getPasoId() - 2);
 
 export default {
   components: {
     BarraProgreso,
     InstruccionesGenerales,
     DescargarFormularios,
-    DescargarGuias: DescargarForm,
+  },
+  props: {
+    formularios: { type: Boolean, default: false }
   },
   data() {
     return {
@@ -166,24 +162,41 @@ export default {
       },
     };
   },
-  mounted() {
-    this.datosVista.responsable =
-      pasoStore.paso.rol.charAt(0).toUpperCase() + pasoStore.paso.rol.slice(1);
-    this.datosVista.fechaInicio = pasoStore.paso.fechaInicio;
-    this.datosVista.persona =
-      pasoStore.getNombreResponsable().charAt(0).toUpperCase() +
-      pasoStore.getNombreResponsable().slice(1) +
-      ' ' +
-      pasoStore.getApellidoResponsable().charAt(0).toUpperCase() +
-      pasoStore.getApellidoResponsable().slice(1);
-    const estadoPaso = pasoStore.paso.descripcionEstado || pasoStore.paso.estado;
-    if (estadoPaso === 'Completado' || estadoPaso === 'FINALIZADO') {
-      this.$router.push({ name: 'Procesos' });
-      return;
+  async mounted() {
+    try {
+      this.datosVista.responsable =
+        pasoStore.paso.rol.charAt(0).toUpperCase() + pasoStore.paso.rol.slice(1);
+      this.datosVista.fechaInicio = pasoStore.paso.fechaInicio;
+      this.datosVista.persona =
+        pasoStore.getNombreResponsable().charAt(0).toUpperCase() +
+        pasoStore.getNombreResponsable().slice(1) +
+        ' ' +
+        pasoStore.getApellidoResponsable().charAt(0).toUpperCase() +
+        pasoStore.getApellidoResponsable().slice(1);
+      
+      const estadoPaso = pasoStore.paso.descripcionEstado || pasoStore.paso.estado;
+      if (estadoPaso === 'Completado' || estadoPaso === 'FINALIZADO') {
+        this.$router.push({ name: 'Procesos' });
+        return;
+      }
+      
+      // Obtener datos de forma asincrónica
+      const ProsesoStore = await obtenerProcesoDisenio(pasoStore.getProcesoId());
+      const DocStore = await obtenerUrlDocumentoPaso(pasoStore.getPasoId() - 1);
+      
+      this.datosVista.code = ProsesoStore.code;
+      this.carptaDocumentoURL = DocStore?.url || '';
+      
+      // Obtener el paso anterior de forma asincrónica
+      const pasoAnteriorStore = await buscarPaso(pasoStore.getPasoId() - 1);
+      console.log("Paso anterior id: ", pasoStore.getPasoId() - 1, " .observacion:", pasoAnteriorStore?.observacion);
+      
+      this.datosVista.observacion = pasoAnteriorStore?.observacion || '';
+      
+    } catch (error) {
+      console.error('Error al cargar datos:', error);
+      this.error = 'Error al cargar los datos del paso anterior.';
     }
-    this.datosVista.code = ProsesoStore.code;
-    this.carptaDocumentoURL = DocStore?.url || '';
-    this.datosVista.observacion = pasoAnteriorStore?.observacion || '';
   },
   computed: {
     authStore() {
@@ -212,14 +225,18 @@ export default {
     cancelarEnvio() {
       this.mostrarConfirmacion = false;
     },
-    confirmarEnvio() {
+    async confirmarEnvio() {
       this.mostrarConfirmacion = false;
-      this.enviarUrl();
+      await this.enviarUrl();
     },
     async enviarUrl() {
       this.loading = true;
       this.error = '';
       try {
+        // Obtener el paso inicial de forma asincrónica
+        const pasoInicialStore = await buscarPaso(pasoStore.getPasoId() - 2);
+        const ProsesoStore = await obtenerProcesoDisenio(pasoStore.getProcesoId());
+        
         const documento = {
           pasoId: pasoInicialStore.id,
           procesoId: pasoStore.getProcesoId(),
@@ -229,14 +246,17 @@ export default {
           observacion: '',
           code: ProsesoStore.code,
         };
+        
         const existe = await exiteUrlDocumento(documento.pasoId, documento.nombre);
         if (existe) {
           await actualizarUrlDocumentoPaso(documento);
         } else {
           await insertarCarpetaDocumento(documento);
         }
+        
         await actualizarPaso(pasoStore.getPasoId(), this.pasoActual);
         await actualizarPaso(pasoStore.getPasoId() - 1, this.pasoSiguiente);
+        
         this.exito = true;
         this.editable = false;
       } catch (e) {

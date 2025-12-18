@@ -8,7 +8,7 @@ export async function inscripcionDisenio(procesoDisenio) {
     const response = await apiClient.post('/disenio/inscripcion', procesoDisenio)
     console.log('Datos enviados con éxito:', response.data)
   } catch (error) {
-    console.error('Error al enviar los datos:', error)
+    throw error;
   }
 }
 

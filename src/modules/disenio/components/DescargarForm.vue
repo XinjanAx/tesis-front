@@ -22,7 +22,7 @@
 
       <!-- GUÍAS -->
       <div class="w-full md:w-1/2 font-bold mb-4">
-        <label class="block mb-4 text-center text-sm font-medium text-gray-900 dark:text-white">Guías:</label>
+        <label class="block mb-4 text-center text-sm font-medium text-gray-900 dark:text-white">Guías y Reglamentos:</label>
 
         <div v-for="(guia, index) in guias" :key="index" class="mb-2">
           <span
@@ -45,41 +45,62 @@ export default {
       formularios: [
         {
           nombre: 'FormularioPropuesta.doc',
-          url: 'https://docs.google.com/document/d/1VoIrYrs_s8MJAHct0ZUaBLCYu7_dAYQt/edit?usp=drive_link&ouid=115236515196568821773&rtpof=true&sd=true',
+          url: 'https://docs.google.com/document/d/13-ThT5jRkEezaQkmlT-3ZpRfRuae9MmJ/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
         },
         {
           nombre: 'AnexoPeritaje.doc',
-          url: 'https://docs.google.com/document/d/1mqrC_yMx-oSaTGGC6rsyaNhN95DccRlJ/edit?usp=drive_link&ouid=115236515196568821773&rtpof=true&sd=true',
+          url: 'https://docs.google.com/document/d/1oi7YErVMlSIpNDKV09IqcBObYZBU96gd/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
         },
         {
           nombre: 'AnexoConvenios.doc',
-          url: 'https://docs.google.com/document/d/1S41jCsqlOpi6Wt9696fMJehHJMFpYsv7/edit?usp=drive_link&ouid=115236515196568821773&rtpof=true&sd=true',
+          url: 'https://docs.google.com/document/d/1N55bWvIT17dA1ZiKmN7pEEgNEgJHJHZ8/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
         },
         {
           nombre: 'AnexoFondoBiblio.doc',
-          url: 'https://docs.google.com/document/d/15Tr80KbknZ4_QutbR2JkSgYhE0IWipNE/edit?usp=drive_link&ouid=115236515196568821773&rtpof=true&sd=true',
+          url: 'https://docs.google.com/document/d/11bL5i1p33Sy_9xaxIjvp0VL9wAW8_stn/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
         },
+
+
+        {
+          nombre: 'PropuestaEstudioDemanda.pdf',
+          url: 'https://drive.google.com/file/d/15H9gUQv1Sl-Rz25eWHT2C-T_Q2XaTBQ9/view?usp=sharing',
+        },
+        {
+          nombre: 'PropuestaInfoFinanciera.pdf',
+          url: 'https://drive.google.com/file/d/1Zunyd5LWUxoEZZQhptGMlVJVo4NN-TWb/view?usp=sharing',
+        },
+        {
+          nombre: 'PropuestaPertinencia.pdf',
+          url: 'https://drive.google.com/file/d/1LmjnpwnpNXdm2-SQ4kZbnZyUvTLCknYw/view?usp=sharing',
+        },
+        {
+          nombre: 'PropuestaAnexoLaboratorios.pdf',
+          url: 'https://drive.google.com/file/d/1HHUyNIewc2PecB02N05hQLwIaZLij0aJ/view?usp=sharing',
+        },
+        {
+          nombre: 'PropuestaMallaCurricular.pdf',
+          url: 'https://drive.google.com/file/d/1VXw5Jq-zX2gESXCiwISRTMBAMiSH1H9J/view?usp=sharing',
+        },
+
+        
       ],
       guias: [
         {
-          nombre: 'GUÍA METODOLÓGICA (CES)',
+          nombre: 'Guía Metodológica(CES)',
           url: 'https://www.caces.gob.ec/wp-content/uploads/downloads/gaceta/Normativa/Instructivos/DOCUMENTOS%20CES/Codificado%20Gu%C3%ADa.pdf',
         },
         {
-          nombre: '(RRA)',
-          url: 'https://www.caces.gob.ec/wp-content/uploads/downloads/gaceta/Normativa/Instructivos/DOCUMENTOS%20CES/Codificado%20Gu%C3%ADa.pdf',
+          nombre: 'Reglamento de Régimen Académico (RRA)',
+          url: 'https://www.gob.ec/sites/default/files/regulations/2020-02/Reglamento%20de%20R%C3%A9gimen%20Acad%C3%A9mico.pdf',
         },
         {
-          nombre: '(RANT)',
-          url: 'https://www.caces.gob.ec/wp-content/uploads/downloads/gaceta/Normativa/Instructivos/DOCUMENTOS%20CES/Codificado%20Gu%C3%ADa.pdf',
+          nombre: 'Reglamento de Armonización de la Nomenclatura  de Títulos Profesionales (RANT)',
+          // https://www.ces.gob.ec/lotaip/Anexos%20Generales/a3/Reglamento_Armonizaci%C3%B3n_nomenclatura_T%C3%ADtulosProfesionales_GradosAcad%C3%A9micos.pdf
+          url: 'https://www.creatividad.gob.ec/wp-content/uploads/downloads/2022/08/ANEXO-REGLAMENTO-DE-ARMONIZACION-TI%CC%81TULOS-CES-1.pdf',
         },
         {
-          nombre: '(NTFECS)',
-          url: 'https://www.caces.gob.ec/wp-content/uploads/downloads/gaceta/Normativa/Instructivos/DOCUMENTOS%20CES/Codificado%20Gu%C3%ADa.pdf',
-        },
-        {
-          nombre: '(OTRA)',
-          url: 'https://www.caces.gob.ec/wp-content/uploads/downloads/gaceta/Normativa/Instructivos/DOCUMENTOS%20CES/Codificado%20Gu%C3%ADa.pdf',
+          nombre: 'Norma Técnica para la Formación de Especializaciones en el Campo de la Salud (NTFECS)',
+          url: 'https://repositorio.uce.edu.ec/archivos/lvromero/base_legal/documentos/RPC-SO-02-No.006-2019.pdf',
         },
       ],
     };

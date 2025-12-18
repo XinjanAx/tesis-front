@@ -13,7 +13,7 @@
       </div>
 
       <div v-if="showEsResponsablePaso">
-        <Correccion/>
+        <Correccion :formularios="true"/>
       </div>
       <div v-else>
         <VistaOtros/>

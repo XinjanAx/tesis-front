@@ -5,31 +5,8 @@
 
       <div class="rounded-lg shadow-md p-6 dark:shadow-gray-900">
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Iniciar un nueva propuesta</h2>
-<!-- 
-        <div
-          class="flex items-center p-4 mb-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-100 dark:border-yellow-800"
-          role="alert"
-        >
-          <div>
-            <svg
-              class="shrink-0 inline w-4 h-4 me-3"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
-              />
-            </svg>
-            <span class="font-medium">¡Importante!</span>
-            <h6>
-              Revise cuidadosamente los datos personales antes de inscribirse al proceso. En caso de encontrar algún error, NO realice la inscripción y contacte a la Secretaría de Posgrado.
-            </h6>
-          </div>
-        </div>
 
-        Tabla de participante -->
+        <!-- Tabla Proponente -->
         <div class="mb-8 p-4 rounded-lg dark:bg-gray-800">
           <h3 class="text-lg font-semibold mb-2 dark:text-white">Proponente:</h3>
           <table class="min-w-full divide-y divide-gray-200 border rounded-lg overflow-hidden">
@@ -59,13 +36,13 @@
           <template #header>
             <h3 class="text-xl font-semibold dark:text-white">Advertencia</h3>
           </template>
+
           <template #body>
             <svg
               class="w-16 h-16 mx-auto text-yellow-500"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
             >
               <path
                 stroke-linecap="round"
@@ -74,24 +51,28 @@
                 d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
               />
             </svg>
+
             <div class="text-justify">
               <h3 class="mt-5 mb-6 text-lg dark:text-gray-400">
                 Antes de continuar, verifique los datos personales.
                 <br />
-                (Si encuentra algún error en los datos "NO INICIE EL PROCESO" y contacte a Secretaría de Posgrado e informe el problema)
+                (Si encuentra algún error en los datos "NO INICIE EL PROCESO" y contacte a Secretaría de Posgrado)
               </h3>
+
               <label class="mb-4 flex items-center text-left">
                 <input
                   type="checkbox"
                   v-model="radioButtonConfirmation"
-                  class="w-4 h-4 text-blue-600 bg-gray-250 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                  class="w-4 h-4 text-blue-600 bg-gray-250 border-gray-300"
                 />
-                <span class="ml-2 text-base dark:text-gray-400">He revisado los datos y estoy seguro que deseo continuar</span>
+                <span class="ml-2 text-base dark:text-gray-400">He revisado los datos y deseo continuar</span>
               </label>
+
               <div class="flex justify-center gap-4">
                 <fwb-button @click="confirmInscription" color="blue" size="lg" :disabled="!radioButtonConfirmation">
                   Iniciar Proceso
                 </fwb-button>
+
                 <fwb-button @click="showConfirmationModal = false" color="light" size="lg">
                   Cancelar
                 </fwb-button>
@@ -102,18 +83,45 @@
 
         <!-- Botón principal -->
         <button
+          v-if="propuestaInscrita && !procesando"
           @click="showConfirmationModal = true"
-          class="w-full sm:w-auto px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+          class="w-full sm:w-auto px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700"
         >
           Iniciar
         </button>
+
+        <!-- Botón procesando durante los 3 segundos -->
+        <button
+          v-if="procesando"
+          disabled
+          class="w-full sm:w-auto px-8 py-3 bg-gray-500 text-white font-medium rounded-lg cursor-not-allowed"
+        >
+          Procesando...
+        </button>
       </div>
     </div>
+
+    <!-- TOASTS -->
+    <fwb-toast
+      v-if="showSuccessToast"
+      type="success"
+      class="fixed top-32 right-4 z-50 animate-slide-in-right bg-green-200"
+    >
+      {{ messageToast }}
+    </fwb-toast>
+
+    <fwb-toast
+      v-if="showWarningToast"
+      type="warning"
+      class="fixed top-32 right-4 z-50 animate-slide-in-right bg-red-300"
+    >
+      {{ messageToast }}
+    </fwb-toast>
   </div>
 </template>
 
 <script>
-import { FwbButton, FwbModal } from 'flowbite-vue'
+import { FwbButton, FwbModal, FwbToast } from 'flowbite-vue'
 import { obtenerPersona } from '@/modules/users/helpers/personaCliente'
 import { inscripcionDisenio } from '../helpers/DisenioCliente'
 import { useAuthStore } from '@/stores/authStore'
@@ -122,18 +130,24 @@ const authStore = useAuthStore()
 
 export default {
   name: 'Inscripcion',
-  components: {
-    FwbModal, FwbButton
-  },
+  components: { FwbModal, FwbButton, FwbToast },
+
   data: () => ({
     showConfirmationModal: false,
     radioButtonConfirmation: false,
     usuarioLogeado: {},
+    propuestaInscrita: true,
+    procesando: false,           // ← NUEVO
+    showSuccessToast: false,
+    showWarningToast: false,
+    messageToast: "",
   }),
+
   methods: {
     async confirmInscription() {
       try {
         this.showConfirmationModal = false;
+
         const data = {
           requirienteId: this.usuarioLogeado.id,
           tipoProceso: "DISENIO_MAESTRIA",
@@ -144,16 +158,38 @@ export default {
         const exito = await inscripcionDisenio(data);
 
         if (!exito) {
-          this.$router.push({ name: 'Procesos' });
+          this.showSuccess("Proceso iniciado correctamente");
+          this.propuestaInscrita = false;
+
+          // ACTIVAR ESTADO "PROCESANDO" POR 3 SEGUNDOS
+          this.procesando = true;
+
+          setTimeout(() => {
+            this.$router.push({ name: "Procesos" });
+          }, 3000);
+
         } else {
-          alert('Error al realizar la inscripción');
+          this.showWarning("Error al realizar la propuesta");
         }
       } catch (error) {
-        console.error('Error en la inscripción:', error);
-        alert('Ocurrió un error al realizar la inscripción');
+        console.error('Error en la propuesta:', error);
+        this.showWarning(error.response?.data + ' Comuníquese con secretaría.');
       }
     },
+
+    showSuccess(msg) {
+      this.toast("showSuccessToast", msg);
+    },
+    showWarning(msg) {
+      this.toast("showWarningToast", msg);
+    },
+    toast(type, msg) {
+      this.messageToast = msg;
+      this[type] = true;
+      setTimeout(() => (this[type] = false), 5000);
+    }
   },
+
   async mounted() {
     try {
       this.usuarioLogeado = await obtenerPersona(authStore.user.idKeycloak);
@@ -165,18 +201,8 @@ export default {
 </script>
 
 <style>
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 </style>

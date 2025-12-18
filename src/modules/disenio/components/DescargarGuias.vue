@@ -20,17 +20,13 @@
 
 <script>
 export default {
-  props: {
-    n: { type: Number, default: 1 }
-  },
   data() {
     return {
       formularios: [],
     };
   },
   mounted() {
-    switch (this.n) {
-      case 1:
+
         this.formularios = [
           {
             nombre: 'Hoja de ruta.doc',
@@ -42,18 +38,6 @@ export default {
             url: 'https://docs.google.com/document/d/1FwtJGyyEmSYiapbWcbEa2eN5UJoQVZ_S/edit?usp=sharing&ouid=115236515196568821773&rtpof=true&sd=true',
           },
         ];
-        break;
-      case 2:
-        this.formularios = [
-          {
-            nombre: 'algun otro documento',
-            url: 'https://docs.google.com',
-          },
-        ];
-        break;
-      default:
-        this.formularios = [];
-    }
   },
   methods: {
     abrirUrl(url) {

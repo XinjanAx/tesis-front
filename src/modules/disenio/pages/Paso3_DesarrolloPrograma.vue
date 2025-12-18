@@ -54,7 +54,7 @@ export default {
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Desarrollar programa y anexos',
+        nombrePaso: 'Desarrollo de programa y anexos',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,
