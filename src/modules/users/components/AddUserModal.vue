@@ -9,7 +9,7 @@
     <template #body>
       <form @submit.prevent="onSubmit">
         <div class="grid grid-cols-6 gap-6">
-          
+
           <!-- Nombre -->
           <div class="col-span-6 sm:col-span-3">
             <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -21,11 +21,8 @@
               required
               minlength="2"
               maxlength="50"
-              placeholder="John"
               pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
-              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
-                     focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
-                     dark:bg-gray-600 dark:border-gray-600 dark:text-white"
+              class="input"
             />
           </div>
 
@@ -40,11 +37,8 @@
               required
               minlength="2"
               maxlength="50"
-              placeholder="Doe"
               pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
-              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
-                     focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
-                     dark:bg-gray-600 dark:border-gray-600 dark:text-white"
+              class="input"
             />
           </div>
 
@@ -57,113 +51,98 @@
               v-model="user.correo"
               type="email"
               required
-              placeholder="example@mail.com"
-              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
-                     focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
-                     dark:bg-gray-600 dark:border-gray-600 dark:text-white"
+              class="input"
             />
           </div>
 
           <!-- Rol -->
           <div class="col-span-6 sm:col-span-3">
-            <fieldset>
-              <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                Rol
-              </label>
+            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+              Rol
+            </label>
 
+            <div
+              v-for="(role, index) in roles"
+              :key="index"
+              class="flex items-center mb-2"
+            >
+              <input
+                type="radio"
+                :value="role"
+                v-model="user.roles[0]"
+                name="rolAdd"
+              />
+              <span class="ml-2">{{ role }}</span>
+            </div>
+
+            <div v-if="esAdministrador">
               <div
-                v-for="(role, index) in roles"
-                :key="index"
-                class="flex items-center mb-3"
+                v-for="(role, index) in rolesAutoridades"
+                :key="'admin' + index"
+                class="flex items-center mb-2"
               >
                 <input
                   type="radio"
                   :value="role"
                   v-model="user.roles[0]"
                   name="rolAdd"
-                  class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500"
                 />
-                <label class="ml-2 text-sm text-gray-900 dark:text-gray-300">
-                  {{ role }}
-                </label>
+                <span class="ml-2">{{ role }}</span>
               </div>
-
-              <div v-if="esAdministrador">
-                <div
-                  v-for="(role, index) in rolesAutoridades"
-                  :key="'admin' + index"
-                  class="flex items-center mb-3"
-                >
-                  <input
-                    type="radio"
-                    :value="role"
-                    v-model="user.roles[0]"
-                    name="rolAdd"
-                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500"
-                  />
-                  <label class="ml-2 text-sm text-gray-900 dark:text-gray-300">
-                    {{ role }}
-                  </label>
-                </div>
-              </div>
-            </fieldset>
+            </div>
           </div>
 
-          <!-- Cédula / Teléfono -->
+          <!-- Documento -->
           <div class="col-span-6 sm:col-span-3">
             <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-              Cédula
+              Tipo de documento
+            </label>
+            <select v-model="tipoDocumento" class="input mb-2">
+              <option value="cedula">Cédula</option>
+              <option value="pasaporte">Pasaporte</option>
+            </select>
+
+            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+              Número
             </label>
             <input
               v-model="user.cedula"
               type="text"
-              pattern="\d{10}"
-              required
-              placeholder="1234567890"
-              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
-                     focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
-                     dark:bg-gray-600 dark:border-gray-600 dark:text-white mb-2"
+              :placeholder="tipoDocumento === 'cedula' ? '1234567890' : 'ABC123456'"
+              class="input mb-1"
             />
 
-            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+            <p v-if="errorCedula" class="text-red-500 text-sm">
+              {{ errorCedula }}
+            </p>
+
+            <label class="block mt-3 mb-2 text-sm font-medium text-gray-900 dark:text-white">
               Teléfono
             </label>
             <input
               v-model="user.telefono"
               type="text"
               required
-              placeholder="0987654321"
-              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
-                     focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 
-                     dark:bg-gray-600 dark:border-gray-600 dark:text-white mb-2"
+              class="input"
             />
           </div>
+
         </div>
       </form>
     </template>
 
     <template #footer>
-
-      <!-- 🔥 MENSAJE LLEGADO DESDE EL BACK -->
-      <p
-        v-if="errorBackend"
-        class="text-red-600 text-sm text-center w-full mb-3"
-      >
+      <p v-if="errorBackend" class="text-red-600 text-sm text-center w-full mb-2">
         {{ errorBackend }}
       </p>
 
-      <!-- Mensaje de error general -->
-      <p
-        v-if="showError"
-        class="text-red-500 text-sm text-center w-full mb-3"
-      >
-        Debe llenar todos los campos antes de continuar.
+      <p v-if="showError" class="text-red-500 text-sm text-center w-full mb-2">
+        Debe llenar todos los campos correctamente.
       </p>
 
       <FwbButton @click="submit" color="default">
         Añadir Usuario
       </FwbButton>
-      
     </template>
   </fwb-modal>
 </template>
@@ -187,13 +166,39 @@ export default {
 
   data() {
     return {
+      tipoDocumento: "cedula",
       showError: false,
-      errorBackend: null, // 🔥 Agregado
+      errorBackend: null,
+      errorCedula: null,
     };
   },
 
   methods: {
+    validarCedulaEcuador(cedula) {
+      if (!/^\d{10}$/.test(cedula)) return false;
+
+      const provincia = parseInt(cedula.substring(0, 2));
+      if (provincia < 1 || provincia > 24) return false;
+
+      const digitos = cedula.split("").map(Number);
+      const verificador = digitos.pop();
+
+      let suma = 0;
+      digitos.forEach((d, i) => {
+        let val = i % 2 === 0 ? d * 2 : d;
+        if (val > 9) val -= 9;
+        suma += val;
+      });
+
+      const decena = Math.ceil(suma / 10) * 10;
+      const resultado = decena - suma;
+
+      return (resultado === 10 ? 0 : resultado) === verificador;
+    },
+
     submit() {
+      this.errorCedula = null;
+
       if (
         !this.user.nombre ||
         !this.user.apellido ||
@@ -203,14 +208,28 @@ export default {
         !this.user.telefono
       ) {
         this.showError = true;
-        setTimeout(() => (this.showError = false), 5000);
         return;
       }
 
-      this.errorBackend = null; 
+      if (this.tipoDocumento === "cedula") {
+        if (!this.validarCedulaEcuador(this.user.cedula)) {
+          this.errorCedula = "La cédula ingresada no es válida en Ecuador.";
+          return;
+        }
+      }
 
       this.$emit("submit", JSON.parse(JSON.stringify(this.user)));
     },
   },
 };
 </script>
+
+<style scoped>
+.input {
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  width: 100%;
+}
+</style>
