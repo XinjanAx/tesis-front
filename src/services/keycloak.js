@@ -14,7 +14,7 @@ let store = null;
 
 async function init(onInitCallback) {
   try {
-    const authenticated = await keycloak.init({ onLoad: 'login-required' });
+    const authenticated = await keycloak.init({ onLoad: 'login-required' ,checkLoginIframe: false});
 
     if (authenticated) {
       onInitCallback();
