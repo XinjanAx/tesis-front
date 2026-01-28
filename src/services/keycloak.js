@@ -1,69 +1,58 @@
 import Keycloak from 'keycloak-js';
 
-const options = {
+const keycloak = new Keycloak({
   url: process.env.VUE_APP_KEYCLOAK_URL,
-  clientId: process.env.VUE_APP_KEYCLOAK_CLIENT_ID,
   realm: process.env.VUE_APP_KEYCLOAK_REALM,
-  pkceMethod: 'S256'
+  clientId: process.env.VUE_APP_KEYCLOAK_CLIENT_ID
+});
 
-}
-
-
-const keycloak = new Keycloak(options);
 let store = null;
 
 async function init(onInitCallback) {
   try {
-    const authenticated = await keycloak.init({ onLoad: 'login-required' ,checkLoginIframe: false});
+    const authenticated = await keycloak.init({
+      onLoad: 'login-required',
+      pkceMethod: 'S256',
+      checkLoginIframe: false,
+      redirectUri: window.location.origin
+    });
 
     if (authenticated) {
       onInitCallback();
 
-      //  Redirigir manualmente al home si es el primer login
-      if (window.location.pathname === '/' || window.location.pathname === '/callback') {
-        window.history.replaceState(null, '', '/'); // limpia parámetros de callback
-      } else {
-        // siempre ir a home al iniciar sesión:
-        window.location.href = '/';
+      // Limpiar parámetros OAuth SOLO una vez
+      if (window.location.search || window.location.hash) {
+        window.history.replaceState(null, '', window.location.origin + '/');
       }
-    } else {
-      console.error("No está autenticado");
     }
   } catch (error) {
-    console.error("Keycloak init failed: ", error);
+    console.error('Keycloak init failed:', error);
   }
 }
 
-async function initStore(storeInstance) {
-  console.log("Redirect URI:", keycloak.authServerUrl);
-  console.log("Client ID:", keycloak.clientId);
-  console.log("Realm:", keycloak.realm);
-  try {
-    store = storeInstance
-    store.initOauth(keycloak)
-  } catch (error) {
-    console.error("Keycloak init failed initStore: ", error)
-  }
-};
+function initStore(storeInstance) {
+  store = storeInstance;
+  store.initOauth(keycloak);
+}
 
-function logout(url) {
-  keycloak.logout(url);
+function logout() {
+  keycloak.logout({
+    redirectUri: window.location.origin
+  });
 }
 
 async function refreshToken() {
   try {
-    await keycloak.updateToken(480);
+    await keycloak.updateToken(60);
     return keycloak;
   } catch (error) {
-    console.error('Failed to refresh token: '.error);
+    console.error('Failed to refresh token:', error);
   }
 }
 
-const keycloakService = {
+export default {
   CallInit: init,
   CallInitStore: initStore,
   CallLogout: logout,
   CallTokenRefresh: refreshToken
-
 };
-export default keycloakService;

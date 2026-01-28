@@ -2,7 +2,7 @@
   <section class="mb-10">
     <div class="max-w-full mx-auto rounded-lg shadow-md text-gray-900 dark:text-white p-10 dark:bg-gray-800 dark:border-gray-700">
       <!-- Encabezado -->
-      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Proceso de Diseño</h1>
+      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Desarrollo del programa y anexos</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />
@@ -54,7 +54,7 @@ export default {
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Desarrollo de programa y anexos',
+        nombrePaso: 'Desarrollar el programa y anexos de la nueva maestría',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

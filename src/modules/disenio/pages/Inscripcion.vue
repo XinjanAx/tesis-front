@@ -4,7 +4,7 @@
       <h1 class="text-4xl font-bold mb-6 text-gray-900 dark:text-white">Diseño de una nueva Maestría</h1>
 
       <div class="rounded-lg shadow-md p-6 dark:shadow-gray-900">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Iniciar un nueva propuesta</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Iniciar una nueva propuesta</h2>
 
         <!-- Tabla Proponente -->
         <div class="mb-8 p-4 rounded-lg dark:bg-gray-800">

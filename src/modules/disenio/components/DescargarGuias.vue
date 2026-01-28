@@ -29,13 +29,13 @@ export default {
 
         this.formularios = [
           {
-            nombre: 'Hoja de ruta.doc',
-            url: 'https://docs.google.com/document/d/1v-qNojizcLjbkagLh1LC7E1KGpVEcWOx/edit?usp=sharing&ouid=115236515196568821773&rtpof=true&sd=true',
+            nombre: 'Hoja de ruta.pdf',
+            url: 'https://drive.google.com/file/d/1zB1JMAaYzE-oTKh9lWStSJY5XRIrd0g-/view?usp=sharing',
           },
           {
             
-            nombre: 'Guía de Presentación del Perfil.doc',
-            url: 'https://docs.google.com/document/d/1FwtJGyyEmSYiapbWcbEa2eN5UJoQVZ_S/edit?usp=sharing&ouid=115236515196568821773&rtpof=true&sd=true',
+            nombre: 'Guía de Presentación del Perfil.pdf',
+            url: 'https://drive.google.com/file/d/1NOEOqxOswwisIvS4XDZaTmyivzRFg8Qf/view?usp=sharing',
           },
         ];
   },

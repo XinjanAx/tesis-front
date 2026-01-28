@@ -1,6 +1,6 @@
 <template>
     <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
-      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Proceso de Diseño</h1>
+      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Corrección del perfil y cronograma</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />

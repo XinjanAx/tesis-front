@@ -21,7 +21,7 @@
 
       </div>
         <p class="mb-8 text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-          Nota: El proponente puede anexar o integrar varios anexos dentro de un mismo documento cuando sea necesario. 
+          <strong>Nota:</strong> El proponente puede anexar o integrar varios anexos dentro de un mismo documento cuando sea necesario. 
           La lista presentada es únicamente una guía de referencia. 
           La documentación debe estar completa y acorde con los reglamentos institucionales y la guía establecida por el CES.
         </p>

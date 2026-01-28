@@ -138,6 +138,24 @@
     >
       {{ loading ? 'Enviando…' : 'Enviar' }}
     </button>
+
+    <div class="mt-8">
+      <button
+        @click="mostrarTabla = !mostrarTabla"
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded
+               focus:outline-none focus:shadow-outline
+               dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+      >
+        {{ mostrarTabla ? 'Ocultar seguimiento' : 'Ver seguimiento' }}
+      </button>
+    </div>
+
+
+    <div class="mb-4" v-if="mostrarTabla">
+      <TablaSeguimientoProceso :logsProceso="logsProcesados" />
+    </div>
+
+
   </section>
 </template>
 <script>
@@ -152,14 +170,21 @@ import {
   exiteUrlDocumento,
   obtenerUrlDocumentoPaso
 } from '@/modules/procesos/helpers/carpetaDocumentoCliente';
+import TablaSeguimientoProceso from '@/modules/procesos/components/TablaSeguimientoLogs.vue'
+import { obtenerLogFiltrado } from '@/modules/procesos/helpers/logsProcesoCliente'
 
 const pasoStore = usePasoProcesoStore();
 const procesoStore = useProcesoStore();
 const disenio = obtenerProcesoDisenio(pasoStore.getProcesoId());
 
 export default {
+    components: {
+        TablaSeguimientoProceso,
+    },
   data() {
     return {
+      logsProceso: [],
+      mostrarTabla: false,
       url: '',
       editable: true,
       loading: false,
@@ -201,6 +226,9 @@ export default {
       }
     };
   },
+      async created(){
+        this.logsProceso = await obtenerLogFiltrado(pasoStore.getProcesoId());
+    },
 
   async mounted() {
     this.datosVista.responsable = pasoStore.paso.rol.charAt(0).toUpperCase() + pasoStore.paso.rol.slice(1);
@@ -228,6 +256,9 @@ export default {
     },
     isRevisionPrograma() {
       return this.$route?.name === 'RevisionDocumentacion';
+    },
+      logsProcesados() {
+        return this.logsProceso;
     }
   },
 
