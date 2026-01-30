@@ -44,20 +44,8 @@ export default {
     return {
       formularios: [
         {
-          nombre: 'FormularioPropuesta.doc',
+          nombre: 'PropuestaMaestríaFormulario.doc',
           url: 'https://docs.google.com/document/d/13-ThT5jRkEezaQkmlT-3ZpRfRuae9MmJ/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
-        },
-        {
-          nombre: 'FormularioAnexoConvenios.doc',
-          url: 'https://docs.google.com/document/d/1N55bWvIT17dA1ZiKmN7pEEgNEgJHJHZ8/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
-        },
-        {
-          nombre: 'FormularioAnexoFondoBiblio.doc',
-          url: 'https://docs.google.com/document/d/11bL5i1p33Sy_9xaxIjvp0VL9wAW8_stn/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
-        },
-                {
-          nombre: 'FormularioAnexoPeritaje.doc',
-          url: 'https://docs.google.com/document/d/1oi7YErVMlSIpNDKV09IqcBObYZBU96gd/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
         },
         {
           nombre: 'PropuestaEstudioDemanda.pdf',
@@ -76,9 +64,22 @@ export default {
           url: 'https://drive.google.com/file/d/1LmjnpwnpNXdm2-SQ4kZbnZyUvTLCknYw/view?usp=sharing',
         },
         {
+          nombre: 'AnexoConveniosFormulario.doc',
+          url: 'https://docs.google.com/document/d/1N55bWvIT17dA1ZiKmN7pEEgNEgJHJHZ8/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
+        },
+        {
+          nombre: 'AnexoFondoBiblioFormulario.doc',
+          url: 'https://docs.google.com/document/d/11bL5i1p33Sy_9xaxIjvp0VL9wAW8_stn/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
+        },
+                {
+          nombre: 'AnexoPeritajeFormulario.doc',
+          url: 'https://docs.google.com/document/d/1oi7YErVMlSIpNDKV09IqcBObYZBU96gd/edit?usp=sharing&ouid=108871411221903974527&rtpof=true&sd=true',
+        },
+        {
           nombre: 'PropuestaAnexoLaboratorios.pdf',
           url: 'https://drive.google.com/file/d/1HHUyNIewc2PecB02N05hQLwIaZLij0aJ/view?usp=sharing',
         },
+        
 
         
       ],
