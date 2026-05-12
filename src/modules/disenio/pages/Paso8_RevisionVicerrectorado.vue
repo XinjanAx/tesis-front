@@ -45,7 +45,7 @@ export default {
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Revisión del Consejo de vicerrectorado académico',
+        nombrePaso: 'Revisión de vicerrectorado académico',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

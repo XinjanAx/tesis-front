@@ -90,7 +90,6 @@ export default {
         },
         {
           nombre: 'Reglamento de Armonización de la Nomenclatura  de Títulos Profesionales (RANT)',
-          // https://www.ces.gob.ec/lotaip/Anexos%20Generales/a3/Reglamento_Armonizaci%C3%B3n_nomenclatura_T%C3%ADtulosProfesionales_GradosAcad%C3%A9micos.pdf
           url: 'https://www.creatividad.gob.ec/wp-content/uploads/downloads/2022/08/ANEXO-REGLAMENTO-DE-ARMONIZACION-TI%CC%81TULOS-CES-1.pdf',
         },
         {

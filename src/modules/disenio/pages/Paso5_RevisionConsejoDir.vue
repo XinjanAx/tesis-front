@@ -1,6 +1,6 @@
 <template>
   <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
-      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Revisión por el Decanato de Facultad</h1>
+      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Revisión por el Consejo Directivo de Facultad</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />
@@ -10,6 +10,7 @@
         <p><strong>Responsable:</strong> Consejo Directivo FING</p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
+
       <div v-if="showEsResponsablePaso">
         <Revision/>
       </div>
@@ -22,7 +23,6 @@
 
 <script>
 import BarraProgreso from '../components/BarraProgreso.vue';
-
 import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
@@ -45,7 +45,7 @@ export default {
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Revisión por el Decanato de la facultad',
+        nombrePaso: 'Revisión del Consejo Directivo de la Facultad',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

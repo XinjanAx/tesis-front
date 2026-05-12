@@ -58,7 +58,6 @@
               {{ formatFecha(process.fechaInicio) }}
             </td>
 
-            <!--  NOMBRE EN MAYÚSCULAS -->
             <td class="pl-10 py-4 whitespace-nowrap uppercase">
               {{ process.requirienteNombre }} {{ process.requirienteApellido }}
             </td>
@@ -90,20 +89,23 @@
               </div>
             </td>
 
+            <!-- Mensaje -->
             <td class="pl-10 py-5 whitespace-nowrap space-x-2">
-              <div v-if="process.responsablePasoId === $authStore.user.id"
-                class="flex items-center text-yellow-500 animate-pulse">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none"
-                  stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 6v6m0 4h.01" />
-                </svg>
-                <span>Usted es responsable de este paso</span>
-              </div>
-              <div v-else class="flex items-center">
-                <span>Usted <strong>no es responsable</strong> de este paso</span>
-              </div>
+              <template v-if="process.pasoActual && process.estado?.trim().toLowerCase() !== 'finalizado'">
+                <div v-if="process.responsablePasoId === $authStore.user.id"
+                  class="flex items-center text-yellow-500 animate-pulse">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6m0 4h.01" />
+                  </svg>
+                  <span>Usted es responsable de este paso</span>
+                </div>
+                <div v-else class="flex items-center">
+                  <span>Usted <strong>no es responsable</strong> de este paso</span>
+                </div>
+              </template>
             </td>
 
             <!-- Botón eliminar -->
@@ -197,7 +199,7 @@ export default {
       showFilters: false,
       showValidationModal: false,
       showConfirmationModal: false,
-      sortKey: 'idProceso',
+      sortKey: 'procesoId',
       sortDirection: 'asc',
       selectedProcessId: null,
       ROL_SECRETARIA: 'secretaria',

@@ -1,16 +1,15 @@
 <template>
   <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
-      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Revisión por la Unidad de Posgrado</h1>
+      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Revisión por el Decanato de Facultad</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />
       </div>
       <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p><strong>Responsable:</strong> Unidad de Posgrado</p>
+        <p><strong>Responsable:</strong> Dirección General Académica</p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
-
       <div v-if="showEsResponsablePaso">
         <Revision/>
       </div>
@@ -23,6 +22,7 @@
 
 <script>
 import BarraProgreso from '../components/BarraProgreso.vue';
+
 import { formatFecha } from '@/utils/dateUtils.js';
 import { useAuthStore } from "@/stores/authStore";
 import { usePasoProcesoStore } from '@/stores/pasoStore';
@@ -45,7 +45,7 @@ export default {
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Revisión de la Unidad de Posgrado',
+        nombrePaso: 'Revisión por la Dirección general académica',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

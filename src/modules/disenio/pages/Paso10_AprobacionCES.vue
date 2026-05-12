@@ -7,7 +7,7 @@
       </div>
       <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p><strong>Responsable:</strong> CES</p>
+        <p><strong>Responsable:</strong> Secretaria general </p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 

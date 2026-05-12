@@ -1,13 +1,13 @@
 <template>
   <div class="mt-10 min-h-full dark:bg-gray-800 dark:border-gray-700">
-      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Revisión por el Consejo Directivo de Facultad</h1>
+      <h1 class="text-4xl font-bold text-center mb-4 text-gray-900 dark:text-white">Revisión por la Unidad de Posgrado</h1>
 
       <div class="overflow-hidden relative mb-8">
         <BarraProgreso :currentStep="n" class="w-full" />
       </div>
       <div class="mb-8 text-gray-900 dark:text-white">
         <h2 class="text-2xl font-medium mb-4">Paso {{ n }}. {{ datosVistaDoc.nombrePaso }}</h2>
-        <p><strong>Responsable:</strong> Consejo Directivo FING</p>
+        <p><strong>Responsable:</strong> Unidad de Posgrado</p>
         <p><strong>Fecha inicial etapa:</strong> {{ formatFecha(datosVistaDoc.fechaInicio) }}</p>
       </div>
 
@@ -45,7 +45,7 @@ export default {
       datosVistaDoc: {
         responsable: '',
         observacion: '',
-        nombrePaso: 'Revisión del Consejo Directivo de Facultad',
+        nombrePaso: 'Revisión de la Unidad de Posgrado',
         persona: '',
         descripcionEstado: '',
         fechaInicio: null,

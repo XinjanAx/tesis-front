@@ -88,13 +88,13 @@ const routes = [
 
       // Paso 5
       {
-        path: 'proceso/revision-decanato',
+        path: 'proceso/revision-consejo',
         name: 'RevisionDecanato',
-        component: () => import('../modules/disenio/pages/Paso5_RevisionDecanato.vue'),
+        component: () => import('../modules/disenio/pages/Paso5_RevisionConsejoDir.vue'),
         meta: { breadcrumb: 'Revisión del Decanato' },
       },
       {
-        path: 'proceso/correccion-decanato',
+        path: 'proceso/correccion-consejo',
         name: 'CorreccionDecanato',
         component: () => import('../modules/disenio/pages/Paso5Correccion.vue'),
         meta: { breadcrumb: 'Corrección del Decanato' },
@@ -102,13 +102,13 @@ const routes = [
 
       // Paso 6
       {
-        path: 'proceso/revision-consejo',
+        path: 'proceso/revision-unidad-posgrado',
         name: 'RevisionConsejo',
-        component: () => import('../modules/disenio/pages/Paso6_RevisionConsejoDir.vue'),
+        component: () => import('../modules/disenio/pages/Paso6_UnidadPosgrado.vue'),
         meta: { breadcrumb: 'Revisión del Consejo Directivo' },
       },
       {
-        path: 'proceso/correccion-consejo',
+        path: 'proceso/correccion-unidad-posgrado',
         name: 'CorreccionConsejo',
         component: () => import('../modules/disenio/pages/Paso6Correccion.vue'),
         meta: { breadcrumb: 'Corrección del Consejo Directivo' },
@@ -116,14 +116,14 @@ const routes = [
 
       // Paso 7
       {
-        path: 'proceso/revision-unidad-posgrado',
-        name: 'RevisionUnidadPosgrado',
-        component: () => import('../modules/disenio/pages/Paso7_UnidadPosgrado.vue'),
-        meta: { breadcrumb: 'Revisión de la Unidad de Posgrado' },
+        path: 'proceso/revision-direccion-general-academica',
+        name: 'RevisionDirecciónGAcadémica ',
+        component: () => import('../modules/disenio/pages/Paso7_RevisionDireccionAc.vue'),
+        meta: { breadcrumb: 'Revisión de la Dirección general académica ' },
       },
       {
-        path: 'proceso/correccion-unidad-posgrado',
-        name: 'CorreccionUnidadPosgrado',
+        path: 'proceso/correccion-direccion-general-academica',
+        name: 'CorreccionUnidadGeneral',
         component: () => import('../modules/disenio/pages/Paso7Correccion.vue'),
         meta: { breadcrumb: 'Corrección de la Unidad de Posgrado' },
       },

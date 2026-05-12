@@ -8,7 +8,7 @@
       <p class="mb-2">Observaciones:</p>
       <div
         class="mb-6 bg-gray-50 border border-gray-300 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600"
-      >
+        style="white-space: pre-line;">
         <p>{{ datosVista.observacion }}</p>
       </div>
 

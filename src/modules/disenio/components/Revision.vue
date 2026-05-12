@@ -139,7 +139,7 @@
       {{ loading ? 'Enviando…' : 'Enviar' }}
     </button>
 
-    <div class="mt-8">
+    <div class="mt-8" v-if="vistaBtn">
       <button
         @click="mostrarTabla = !mostrarTabla"
         class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded
@@ -331,6 +331,7 @@ export default {
     },
 
     async enviarUrl() {
+      this.mostrarTabla = false;
       this.mostrarConfirmacion = false;
       this.mostrarConfirmacionRechazo = false;
       this.loading = true;

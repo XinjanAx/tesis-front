@@ -73,10 +73,10 @@ export default {
         'Perfil y Cronograma',              
         'Evaluación del Perfil',            
         'Desarrollo Programa y Anexos',               
-        'Revisión del Programa',            
-        'Decanato de Facultad',             
+        'Revisión del Programa',                       
         'Consejo de Facultad',             
-        'Unidad de Posgrado',               
+        'Unidad de Posgrado',
+        'Dirección general académica',               
         'Vicerrectorado Académico',        
         'HCU',                            
         'CES'                             
