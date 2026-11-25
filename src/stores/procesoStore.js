@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import apiClient from '@/modules/procesos/helpers/apiClient'
 
 export const useProcesoStore = defineStore('proceso', {
     state: () => ({
