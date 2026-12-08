@@ -173,12 +173,7 @@ export default {
         this.showAddModal = false;
         this.showSuccess("¡Usuario añadido con éxito!");
       } catch (error) {
-
-        if (error.response && error.response.data) {
-          this.showWarning(error.response.data); 
-          return;
-        }
-        this.showWarning("Error al agregar usuario");
+        this.showWarning(this.extraerMensajeError(error, "Error al agregar usuario"));
       }
     },
 
@@ -192,11 +187,7 @@ async updateUser(usuarioEditado) {
     this.showSuccess("¡Usuario actualizado con éxito!");
     return result;
   } catch (error) {
-    if (error.response && error.response.data) {
-      this.showWarning(error.response.data); 
-    } else {
-      this.showWarning("Error al actualizar usuario");
-    }
+    this.showWarning(this.extraerMensajeError(error, "Error al actualizar usuario"));
   }
 },
 
@@ -243,6 +234,15 @@ async updateUser(usuarioEditado) {
 
     async handleToggleMostrarInactivos() {
       await this.loadUsers();
+    },
+
+    extraerMensajeError(error, mensajePorDefecto) {
+      const data = error.response && error.response.data;
+
+      if (typeof data === "string") return data;
+      if (data && typeof data.message === "string") return data.message;
+
+      return mensajePorDefecto;
     },
   },
 };
